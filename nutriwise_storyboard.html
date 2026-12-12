@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>NutriWise – Interactive Storyboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+    <style>
+        :root {
+            --bg: #f5f9f5;
+            --card: #fff;
+            --ink: #17301f;
+            --mut: #5a6f60;
+            --line: #d9e6db;
+            --g: #2a7d4f;
+            --g2: #e2f2e8;
+            --red: #b3261e;
+            --red2: #fde9e7;
+            --amb: #80560a;
+            --amb2: #fff2d3;
+            --bt: #fff;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1a13;
+                --card: #17261c;
+                --ink: #e6f2e8;
+                --mut: #9db3a3;
+                --line: #2a3d30;
+                --g: #5fc58a;
+                --g2: #1c3626;
+                --red: #ff8a80;
+                --red2: #3a1b19;
+                --amb: #f2c35b;
+                --amb2: #3a2f12;
+                --bt: #0f1a13;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f1a13;
+            --card: #17261c;
+            --ink: #e6f2e8;
+            --mut: #9db3a3;
+            --line: #2a3d30;
+            --g: #5fc58a;
+            --g2: #1c3626;
+            --red: #ff8a80;
+            --red2: #3a1b19;
+            --amb: #f2c35b;
+            --amb2: #3a2f12;
+            --bt: #0f1a13;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 Figtree, system-ui, -apple-system, Segoe UI, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fraunces, Georgia, serif;
+            line-height: 1.15;
+            margin: 0 0 .5em
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem)
+        }
+
+        h2 {
+            font-size: 1.7rem
+        }
+
+        h3 {
+            font-size: 1.15rem
+        }
+
+        a {
+            color: var(--g)
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 18px
+        }
+
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 12px 18px;
+            max-width: 1080px;
+            margin: 0 auto
+        }
+
+        .logo {
+            font: 700 1.35rem Fraunces, Georgia, serif;
+            color: var(--g);
+            margin-right: auto;
+            cursor: pointer;
+            background: none;
+            border: 0;
+            padding: 0
+        }
+
+        .nav button.l {
+            background: none;
+            border: 0;
+            color: var(--ink);
+            padding: 6px 4px
+        }
+
+        .flow {
+            background: var(--g2);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .flow .wrap {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 8px 18px
+        }
+
+        .flow button {
+            flex: 1 0 auto;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--mut);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: .88rem
+        }
+
+        .flow button.on {
+            background: var(--g);
+            color: var(--bt);
+            border-color: var(--g)
+        }
+
+        .btn {
+            background: var(--g);
+            color: var(--bt);
+            border: 0;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-weight: 600
+        }
+
+        .btn.s {
+            background: var(--card);
+            color: var(--g);
+            border: 1px solid var(--g)
+        }
+
+        .btn.sm {
+            padding: 8px 14px;
+            font-size: .9rem
+        }
+
+        .btn:focus-visible,
+        button:focus-visible,
+        select:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--g);
+            outline-offset: 2px
+        }
+
+        .hero {
+            padding: 56px 0 40px;
+            display: grid;
+            gap: 28px;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center
+        }
+
+        .hero p {
+            color: var(--mut);
+            max-width: 52ch
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr))
+        }
+
+        .sec {
+            padding: 30px 0
+        }
+
+        .mut {
+            color: var(--mut)
+        }
+
+        .sm {
+            font-size: .9rem
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--g2);
+            color: var(--g);
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: .8rem;
+            margin: 0 4px 4px 0
+        }
+
+        .badge.w {
+            background: var(--amb2);
+            color: var(--amb)
+        }
+
+        .badge.r {
+            background: var(--red2);
+            color: var(--red)
+        }
+
+        form .f {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: .92rem;
+            margin-bottom: 4px
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit
+        }
+
+        .err {
+            color: var(--red);
+            font-size: .85rem;
+            min-height: 1.2em
+        }
+
+        .prog {
+            display: flex;
+            gap: 6px;
+            margin: 0 0 18px
+        }
+
+        .prog i {
+            flex: 1;
+            height: 6px;
+            border-radius: 6px;
+            background: var(--line)
+        }
+
+        .prog i.on {
+            background: var(--g)
+        }
+
+        .stats {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))
+        }
+
+        .stat {
+            background: var(--g2);
+            border-radius: 12px;
+            padding: 10px 12px
+        }
+
+        .stat b {
+            display: block;
+            font-size: 1.05rem
+        }
+
+        .stat span {
+            font-size: .8rem;
+            color: var(--mut)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .tile {
+            height: 84px;
+            display: grid;
+            place-items: center;
+            font-size: 2.4rem;
+            background: var(--g2)
+        }
+
+        .cb {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1
+        }
+
+        .cb h3 {
+            font-size: 1rem;
+            margin: 0;
+            font-family: Figtree, sans-serif;
+            font-weight: 600
+        }
+
+        .nut {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px 12px;
+            font-size: .88rem
+        }
+
+        .nut span {
+            color: var(--mut)
+        }
+
+        .acts {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: auto
+        }
+
+        .warn {
+            background: var(--amb2);
+            color: var(--amb);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 12px 0
+        }
+
+        .bar {
+            display: grid;
+            grid-template-columns: 110px 1fr 40px;
+            gap: 8px;
+            align-items: center;
+            font-size: .85rem;
+            margin: 3px 0
+        }
+
+        .bar div div {
+            background: var(--g);
+            height: 10px;
+            border-radius: 6px
+        }
+
+        .bar>div {
+            background: var(--line);
+            border-radius: 6px
+        }
+
+        .rule {
+            border: 1px solid var(--line);
+            border-left-width: 5px;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin: 10px 0;
+            background: var(--card)
+        }
+
+        .rule.PASSED {
+            border-left-color: var(--g)
+        }
+
+        .rule.REJECTED {
+            border-left-color: var(--red)
+        }
+
+        .rule.NA {
+            border-left-color: var(--mut)
+        }
+
+        .st {
+            font-weight: 700;
+            font-size: .8rem
+        }
+
+        .PASSED .st {
+            color: var(--g)
+        }
+
+        .REJECTED .st {
+            color: var(--red)
+        }
+
+        .NA .st {
+            color: var(--mut)
+        }
+
+        .sp {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            border: 4px solid var(--line);
+            border-top-color: var(--g);
+            border-radius: 50%;
+            animation: r 1s linear infinite
+        }
+
+        @keyframes r {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .sp {
+                animation-duration: 3s
+            }
+        }
+
+        .ctr {
+            text-align: center;
+            padding: 60px 0
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 24px 0;
+            margin-top: 30px;
+            color: var(--mut);
+            font-size: .88rem
+        }
+
+        @media(max-width:720px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 32px
+            }
+        }
+
+        .toggle {
+            background: none;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: .82rem;
+            color: var(--mut);
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        .toggle.on {
+            background: var(--g2);
+            color: var(--g);
+            border-color: var(--g)
+        }
+
+        .search {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit;
+            margin-bottom: 14px
+        }
+
+        .search::placeholder {
+            color: var(--mut)
+        }
+
+        .kb-tbl {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: .88rem
+        }
+
+        .kb-tbl th,
+        .kb-tbl td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .kb-tbl th {
+            background: var(--g2);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 1
+        }
+
+        .kb-tbl tr:hover td {
+            background: var(--g2)
+        }
+
+        .friendly {
+            background: var(--g2);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 10px 0;
+            font-size: .93rem;
+            line-height: 1.6
+        }
+
+        .friendly b {
+            color: var(--g)
+        }
+
+        @media print {
+
+            header,
+            .flow,
+            footer,
+            .btn,
+            .toggle,
+            .acts,
+            .search,
+            button {
+                display: none !important
+            }
+
+            .panel,
+            .card {
+                break-inside: avoid;
+                border: 1px solid #ccc
+            }
+
+            .badge {
+                border: 1px solid #999
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav"><button class="logo" onclick="go('home')">🌿 NutriWise</button>
+            <button class="l" onclick="go('home')">Home</button><button class="l"
+                onclick="go('assessment')">Assessment</button><button class="l"
+                onclick="go('results')">Results</button><button class="l" onclick="go('kb')">Knowledge
+                Base</button><button class="toggle" id="expBtn" onclick="toggleExpert()"
+                title="Toggle expert view for lecturers">🎓 Expert</button><button class="toggle" id="themeBtn"
+                onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+        </div>
+    </header>
+    <div class="flow">
+        <div class="wrap" id="flow"></div>
+    </div>
+    <main id="app" class="wrap"></main>
+    <footer>
+        <div class="wrap">NutriWise is a university expert-system prototype (ISP543), not a medical tool. Dataset is
+            synthetic; allergen and dietary tags are not verified ingredient information. Calorie figures are estimates.
+            Food tiles are illustrative placeholders because Food_Master has no images.</div>
+    </footer>
+    <script>
+        const FK = ['name', 'cat', 'cal', 'pro', 'carb', 'fat', 'fib', 'sug', 'sod', 'chol', 'meal', 'water', 'ing', 'all', 'cui', 'diet'];
+        const FOODS = [["Ginger Chicken and Bok Choy Breakfast Bowl with Brown Rice", "Protein/Meat", 293, 31.0, 35.2, 8.2, 9.2, 2.2, 247, 40, "Breakfast", 0, "Chicken|Bok Choy|Brown Rice|Ginger", "None", "Chinese", "Non-Vegetarian"], ["Garlic Tofu with Broccoli and Rice Noodles", "Grain", 550, 23.4, 66.0, 15.4, 14.4, 8.6, 269, 0, "Lunch", 150, "Tofu|Broccoli|Rice Noodles|Garlic", "None", "Chinese", "Vegetarian"], ["Black Pepper Fish with Snow Peas and Quinoa", "Protein/Meat", 531, 32.5, 63.7, 14.9, 10.4, 6.9, 646, 80, "Dinner", 200, "Fish|Snow Peas|Quinoa|Black Pepper", "None", "Chinese", "Non-Vegetarian"], ["Steamed Prawn and Carrot Snack Plate with Sweet Potato", "Protein/Meat", 174, 22.9, 20.9, 4.9, 10.4, 2.4, 382, 47, "Snack", 150, "Prawn|Carrot|Sweet Potato|Steamed", "None", "Chinese", "Non-Vegetarian"], ["Light Soy Beef and Chinese Cabbage Breakfast Bowl with Buckwheat Noodles", "Protein/Meat", 351, 34.0, 42.1, 9.8, 5.2, 7.0, 640, 89, "Breakfast", 200, "Beef|Chinese Cabbage|Buckwheat Noodles|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Egg with Spinach and Millet", "Grain", 518, 19.8, 62.2, 14.5, 4.7, 7.1, 445, 0, "Lunch", 150, "Egg|Spinach|Millet|Five Spice", "None", "Chinese", "Vegetarian"], ["Scallion Tempeh with Bell Pepper and Vegetable Rice", "Grain", 466, 20.0, 55.9, 13.0, 11.2, 8.4, 487, 0, "Dinner", 200, "Tempeh|Bell Pepper|Vegetable Rice|Scallion", "None", "Chinese", "Vegetarian"], ["Chilli Edamame and Green Beans Snack Plate with Quinoa", "Grain", 211, 20.0, 25.3, 5.9, 7.7, 9.2, 508, 0, "Snack", 250, "Edamame|Green Beans|Quinoa|Chilli", "None", "Chinese", "Vegetarian"], ["Ginger Mushroom and Bok Choy Breakfast Bowl with Steamed Rice", "Grain", 350, 10.6, 42.0, 9.8, 5.7, 3.0, 168, 0, "Breakfast", 100, "Mushroom|Bok Choy|Steamed Rice|Ginger", "None", "Chinese", "Vegetarian"], ["Garlic Turkey with Mushroom and Buckwheat Noodles", "Protein/Meat", 387, 28.0, 46.4, 10.8, 4.1, 5.2, 607, 48, "Lunch", 150, "Turkey|Mushroom|Buckwheat Noodles|Garlic", "Gluten", "Chinese", "Non-Vegetarian"], ["Black Pepper Chicken with Carrot and Corn", "Protein/Meat", 421, 30.1, 50.5, 11.8, 10.6, 2.9, 500, 80, "Dinner", 150, "Chicken|Carrot|Corn|Black Pepper", "None", "Chinese", "Non-Vegetarian"], ["Steamed Tofu and Chinese Cabbage Snack Plate with Vegetable Rice", "Grain", 202, 21.2, 24.2, 5.7, 6.4, 4.6, 141, 0, "Snack", 150, "Tofu|Chinese Cabbage|Vegetable Rice|Steamed", "None", "Chinese", "Vegetarian"], ["Light Soy Fish and Bean Sprouts Breakfast Bowl with Rice Noodles", "Protein/Meat", 362, 32.9, 43.4, 10.1, 5.8, 8.0, 335, 18, "Breakfast", 150, "Fish|Bean Sprouts|Rice Noodles|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Prawn with Bell Pepper and Wholegrain Noodles", "Protein/Meat", 447, 23.8, 53.6, 12.5, 5.8, 4.6, 143, 5, "Lunch", 100, "Prawn|Bell Pepper|Wholegrain Noodles|Five Spice", "Gluten", "Chinese", "Non-Vegetarian"], ["Scallion Beef with Green Beans and Millet", "Protein/Meat", 533, 34.8, 64.0, 14.9, 3.6, 2.8, 308, 88, "Dinner", 0, "Beef|Green Beans|Millet|Scallion", "None", "Chinese", "Non-Vegetarian"], ["Chilli Egg and Broccoli Snack Plate with Corn", "Grain", 163, 15.5, 19.6, 4.6, 3.8, 2.2, 344, 0, "Snack", 0, "Egg|Broccoli|Corn|Chilli", "None", "Chinese", "Vegetarian"], ["Ginger Tempeh and Snow Peas Breakfast Bowl with Brown Rice", "Grain", 329, 20.9, 39.5, 9.2, 11.6, 3.5, 528, 0, "Breakfast", 0, "Tempeh|Snow Peas|Brown Rice|Ginger", "None", "Chinese", "Vegetarian"], ["Garlic Edamame with Mushroom and Rice Noodles", "Grain", 541, 20.7, 64.9, 15.1, 10.2, 6.5, 617, 0, "Lunch", 250, "Edamame|Mushroom|Rice Noodles|Garlic", "None", "Chinese", "Vegetarian"], ["Black Pepper Mushroom with Spinach and Quinoa", "Grain", 432, 8.8, 51.8, 12.1, 4.1, 3.0, 219, 0, "Dinner", 150, "Mushroom|Spinach|Quinoa|Black Pepper", "None", "Chinese", "Vegetarian"], ["Steamed Turkey and Bean Sprouts Snack Plate with Sweet Potato", "Protein/Meat", 183, 32.8, 22.0, 5.1, 4.6, 3.2, 435, 78, "Snack", 0, "Turkey|Bean Sprouts|Sweet Potato|Steamed", "None", "Chinese", "Non-Vegetarian"], ["Light Soy Chicken and Bell Pepper Breakfast Bowl with Buckwheat Noodles", "Protein/Meat", 286, 30.3, 34.3, 8.0, 8.0, 5.3, 195, 60, "Breakfast", 100, "Chicken|Bell Pepper|Buckwheat Noodles|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Tofu with Bok Choy and Brown Rice", "Grain", 481, 20.5, 57.7, 13.5, 10.2, 8.9, 213, 0, "Lunch", 250, "Tofu|Bok Choy|Brown Rice|Five Spice", "None", "Chinese", "Vegetarian"], ["Scallion Fish with Broccoli and Wholegrain Noodles", "Protein/Meat", 477, 29.2, 57.2, 13.4, 5.2, 2.7, 590, 63, "Dinner", 200, "Fish|Broccoli|Wholegrain Noodles|Scallion", "Gluten", "Chinese", "Non-Vegetarian"], ["Chilli Prawn and Snow Peas Snack Plate with Quinoa", "Protein/Meat", 191, 25.1, 22.9, 5.3, 5.4, 8.3, 621, 40, "Snack", 200, "Prawn|Snow Peas|Quinoa|Chilli", "None", "Chinese", "Non-Vegetarian"], ["Ginger Beef and Carrot Breakfast Bowl with Steamed Rice", "Protein/Meat", 365, 35.4, 43.8, 10.2, 10.5, 9.6, 648, 93, "Breakfast", 200, "Beef|Carrot|Steamed Rice|Ginger", "None", "Chinese", "Non-Vegetarian"], ["Garlic Egg with Chinese Cabbage and Buckwheat Noodles", "Grain", 526, 20.2, 63.1, 14.7, 5.3, 5.8, 588, 0, "Lunch", 0, "Egg|Chinese Cabbage|Buckwheat Noodles|Garlic", "Gluten", "Chinese", "Vegetarian"], ["Black Pepper Tempeh with Spinach and Corn", "Grain", 406, 17.4, 48.7, 11.4, 7.5, 3.5, 177, 0, "Dinner", 150, "Tempeh|Spinach|Corn|Black Pepper", "None", "Chinese", "Vegetarian"], ["Steamed Edamame and Green Beans Snack Plate with Vegetable Rice", "Grain", 175, 16.6, 21.0, 4.9, 11.9, 2.3, 230, 0, "Snack", 150, "Edamame|Green Beans|Vegetable Rice|Steamed", "None", "Chinese", "Vegetarian"], ["Light Soy Mushroom and Bok Choy Breakfast Bowl with Sweet Potato", "Grain", 282, 8.6, 33.8, 7.9, 3.4, 3.9, 526, 0, "Breakfast", 100, "Mushroom|Bok Choy|Sweet Potato|Light Soy", "Gluten", "Chinese", "Vegetarian"], ["Five Spice Turkey with Broccoli and Steamed Rice", "Protein/Meat", 453, 32.8, 54.4, 12.7, 3.8, 7.0, 421, 67, "Lunch", 150, "Turkey|Broccoli|Steamed Rice|Five Spice", "None", "Chinese", "Non-Vegetarian"], ["Scallion Chicken with Mushroom and Millet", "Protein/Meat", 448, 32.0, 53.8, 12.5, 6.7, 2.3, 489, 60, "Dinner", 150, "Chicken|Mushroom|Millet|Scallion", "None", "Chinese", "Non-Vegetarian"], ["Chilli Tofu and Carrot Snack Plate with Corn", "Grain", 171, 18.0, 20.5, 4.8, 2.9, 5.1, 358, 0, "Snack", 150, "Tofu|Carrot|Corn|Chilli", "None", "Chinese", "Vegetarian"], ["Ginger Fish and Chinese Cabbage Breakfast Bowl with Brown Rice", "Protein/Meat", 363, 33.0, 43.6, 10.2, 5.8, 6.3, 252, 62, "Breakfast", 200, "Fish|Chinese Cabbage|Brown Rice|Ginger", "None", "Chinese", "Non-Vegetarian"], ["Garlic Prawn with Bean Sprouts and Rice Noodles", "Protein/Meat", 444, 23.6, 53.3, 12.4, 3.0, 7.5, 590, 23, "Lunch", 150, "Prawn|Bean Sprouts|Rice Noodles|Garlic", "None", "Chinese", "Non-Vegetarian"], ["Black Pepper Beef with Bell Pepper and Quinoa", "Protein/Meat", 453, 29.6, 54.4, 12.7, 3.2, 4.4, 605, 28, "Dinner", 200, "Beef|Bell Pepper|Quinoa|Black Pepper", "None", "Chinese", "Non-Vegetarian"], ["Steamed Egg and Green Beans Snack Plate with Millet", "Grain", 208, 19.7, 25.0, 5.8, 6.9, 3.3, 155, 0, "Snack", 0, "Egg|Green Beans|Millet|Steamed", "None", "Chinese", "Vegetarian"], ["Light Soy Tempeh and Snow Peas Breakfast Bowl with Vegetable Rice", "Grain", 322, 20.5, 38.6, 9.0, 3.6, 6.9, 398, 0, "Breakfast", 200, "Tempeh|Snow Peas|Vegetable Rice|Light Soy", "Gluten", "Chinese", "Vegetarian"], ["Five Spice Edamame with Mushroom and Brown Rice", "Grain", 458, 17.5, 55.0, 12.8, 12.2, 2.7, 108, 0, "Lunch", 100, "Edamame|Mushroom|Brown Rice|Five Spice", "None", "Chinese", "Vegetarian"], ["Scallion Mushroom with Carrot and Wholegrain Noodles", "Grain", 557, 11.4, 66.8, 15.6, 5.0, 5.9, 629, 0, "Dinner", 0, "Mushroom|Carrot|Wholegrain Noodles|Scallion", "Gluten", "Chinese", "Vegetarian"], ["Chilli Turkey and Spinach Snack Plate with Quinoa", "Protein/Meat", 162, 29.0, 19.4, 4.5, 4.6, 6.4, 245, 79, "Snack", 200, "Turkey|Spinach|Quinoa|Chilli", "None", "Chinese", "Non-Vegetarian"], ["Ginger Chicken and Bean Sprouts Breakfast Bowl with Steamed Rice", "Protein/Meat", 328, 34.8, 39.4, 9.2, 11.1, 5.6, 426, 97, "Breakfast", 250, "Chicken|Bean Sprouts|Steamed Rice|Ginger", "None", "Chinese", "Non-Vegetarian"], ["Garlic Tofu with Bell Pepper and Buckwheat Noodles", "Grain", 418, 17.8, 50.2, 11.7, 6.8, 3.6, 520, 0, "Lunch", 250, "Tofu|Bell Pepper|Buckwheat Noodles|Garlic", "Gluten", "Chinese", "Vegetarian"], ["Black Pepper Fish with Bok Choy and Rice Noodles", "Protein/Meat", 439, 26.9, 52.7, 12.3, 3.5, 7.3, 607, 72, "Dinner", 100, "Fish|Bok Choy|Rice Noodles|Black Pepper", "None", "Chinese", "Non-Vegetarian"], ["Steamed Prawn and Broccoli Snack Plate with Wholegrain Noodles", "Protein/Meat", 183, 24.1, 22.0, 5.1, 9.7, 6.7, 317, 92, "Snack", 100, "Prawn|Broccoli|Wholegrain Noodles|Steamed", "Gluten", "Chinese", "Non-Vegetarian"], ["Light Soy Beef and Snow Peas Breakfast Bowl with Sweet Potato", "Protein/Meat", 363, 35.2, 43.6, 10.2, 9.3, 4.2, 255, 21, "Breakfast", 200, "Beef|Snow Peas|Sweet Potato|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Egg with Chinese Cabbage and Steamed Rice", "Grain", 467, 17.9, 56.0, 13.1, 12.3, 3.1, 516, 0, "Lunch", 200, "Egg|Chinese Cabbage|Steamed Rice|Five Spice", "None", "Chinese", "Vegetarian"], ["Scallion Tempeh with Spinach and Millet", "Grain", 409, 17.5, 49.1, 11.5, 9.9, 2.5, 469, 0, "Dinner", 0, "Tempeh|Spinach|Millet|Scallion", "None", "Chinese", "Vegetarian"], ["Chilli Edamame and Bean Sprouts Snack Plate with Corn", "Grain", 178, 16.9, 21.4, 5.0, 10.2, 4.1, 177, 0, "Snack", 200, "Edamame|Bean Sprouts|Corn|Chilli", "None", "Chinese", "Vegetarian"], ["Ginger Mushroom and Green Beans Breakfast Bowl with Brown Rice", "Grain", 324, 9.8, 38.9, 9.1, 3.2, 2.4, 450, 0, "Breakfast", 250, "Mushroom|Green Beans|Brown Rice|Ginger", "None", "Chinese", "Vegetarian"], ["Garlic Turkey with Bok Choy and Sweet Potato", "Protein/Meat", 521, 37.7, 62.5, 14.6, 10.1, 7.6, 377, 80, "Lunch", 0, "Turkey|Bok Choy|Sweet Potato|Garlic", "None", "Chinese", "Non-Vegetarian"], ["Black Pepper Chicken with Broccoli and Buckwheat Noodles", "Protein/Meat", 467, 33.3, 56.0, 13.1, 5.9, 6.4, 286, 62, "Dinner", 0, "Chicken|Broccoli|Buckwheat Noodles|Black Pepper", "Gluten", "Chinese", "Non-Vegetarian"], ["Steamed Tofu and Mushroom Snack Plate with Millet", "Grain", 210, 22.1, 25.2, 5.9, 4.0, 6.5, 272, 0, "Snack", 150, "Tofu|Mushroom|Millet|Steamed", "None", "Chinese", "Vegetarian"], ["Light Soy Fish and Carrot Breakfast Bowl with Vegetable Rice", "Protein/Meat", 279, 25.4, 33.5, 7.8, 4.5, 3.7, 217, 55, "Breakfast", 200, "Fish|Carrot|Vegetable Rice|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Prawn with Chinese Cabbage and Brown Rice", "Protein/Meat", 417, 22.2, 50.0, 11.7, 10.1, 6.6, 476, 75, "Lunch", 0, "Prawn|Chinese Cabbage|Brown Rice|Five Spice", "None", "Chinese", "Non-Vegetarian"], ["Scallion Beef with Bell Pepper and Wholegrain Noodles", "Protein/Meat", 570, 37.2, 68.4, 16.0, 12.6, 4.2, 553, 82, "Dinner", 150, "Beef|Bell Pepper|Wholegrain Noodles|Scallion", "Gluten", "Chinese", "Non-Vegetarian"], ["Chilli Egg and Green Beans Snack Plate with Quinoa", "Grain", 222, 21.1, 26.6, 6.2, 4.3, 9.3, 619, 0, "Snack", 200, "Egg|Green Beans|Quinoa|Chilli", "None", "Chinese", "Vegetarian"], ["Ginger Tempeh and Bok Choy Breakfast Bowl with Corn", "Grain", 343, 21.8, 41.2, 9.6, 12.3, 3.9, 393, 0, "Breakfast", 100, "Tempeh|Bok Choy|Corn|Ginger", "None", "Chinese", "Vegetarian"], ["Garlic Edamame with Snow Peas and Vegetable Rice", "Grain", 532, 20.4, 63.8, 14.9, 4.8, 9.4, 119, 0, "Lunch", 200, "Edamame|Snow Peas|Vegetable Rice|Garlic", "None", "Chinese", "Vegetarian"], ["Black Pepper Mushroom with Bean Sprouts and Rice Noodles", "Grain", 528, 10.8, 63.4, 14.8, 4.7, 9.0, 128, 0, "Dinner", 250, "Mushroom|Bean Sprouts|Rice Noodles|Black Pepper", "None", "Chinese", "Vegetarian"], ["Steamed Turkey and Carrot Snack Plate with Wholegrain Noodles", "Protein/Meat", 162, 29.0, 19.4, 4.5, 6.4, 5.2, 284, 30, "Snack", 250, "Turkey|Carrot|Wholegrain Noodles|Steamed", "Gluten", "Chinese", "Non-Vegetarian"], ["Light Soy Chicken and Spinach Breakfast Bowl with Sweet Potato", "Protein/Meat", 289, 30.6, 34.7, 8.1, 4.2, 5.7, 305, 53, "Breakfast", 250, "Chicken|Spinach|Sweet Potato|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Tofu with Bean Sprouts and Steamed Rice", "Grain", 482, 20.5, 57.8, 13.5, 5.6, 7.7, 583, 0, "Lunch", 200, "Tofu|Bean Sprouts|Steamed Rice|Five Spice", "None", "Chinese", "Vegetarian"], ["Scallion Fish with Bell Pepper and Millet", "Protein/Meat", 516, 31.6, 61.9, 14.4, 10.6, 7.7, 210, 98, "Dinner", 100, "Fish|Bell Pepper|Millet|Scallion", "None", "Chinese", "Non-Vegetarian"], ["Chilli Prawn and Broccoli Snack Plate with Rice Noodles", "Protein/Meat", 205, 27.0, 24.6, 5.7, 9.2, 4.1, 286, 34, "Snack", 0, "Prawn|Broccoli|Rice Noodles|Chilli", "None", "Chinese", "Non-Vegetarian"], ["Ginger Beef and Snow Peas Breakfast Bowl with Quinoa", "Protein/Meat", 389, 37.7, 46.7, 10.9, 5.8, 2.4, 238, 42, "Breakfast", 150, "Beef|Snow Peas|Quinoa|Ginger", "None", "Chinese", "Non-Vegetarian"], ["Garlic Egg with Mushroom and Sweet Potato", "Grain", 539, 20.7, 64.7, 15.1, 5.3, 10.0, 533, 0, "Lunch", 150, "Egg|Mushroom|Sweet Potato|Garlic", "None", "Chinese", "Vegetarian"], ["Black Pepper Tempeh with Chinese Cabbage and Buckwheat Noodles", "Grain", 562, 24.1, 67.4, 15.7, 6.9, 8.5, 247, 0, "Dinner", 100, "Tempeh|Chinese Cabbage|Buckwheat Noodles|Black Pepper", "Gluten", "Chinese", "Vegetarian"], ["Steamed Edamame and Spinach Snack Plate with Millet", "Grain", 188, 17.8, 22.6, 5.3, 8.1, 4.9, 582, 0, "Snack", 150, "Edamame|Spinach|Millet|Steamed", "None", "Chinese", "Vegetarian"], ["Light Soy Mushroom and Bean Sprouts Breakfast Bowl with Vegetable Rice", "Grain", 345, 10.5, 41.4, 9.7, 13.6, 5.2, 533, 0, "Breakfast", 250, "Mushroom|Bean Sprouts|Vegetable Rice|Light Soy", "Gluten", "Chinese", "Vegetarian"], ["Five Spice Turkey with Green Beans and Brown Rice", "Protein/Meat", 507, 36.7, 60.8, 14.2, 7.0, 5.9, 405, 94, "Lunch", 0, "Turkey|Green Beans|Brown Rice|Five Spice", "None", "Chinese", "Non-Vegetarian"], ["Scallion Chicken with Bok Choy and Steamed Rice", "Protein/Meat", 433, 31.0, 52.0, 12.1, 4.8, 6.2, 425, 60, "Dinner", 100, "Chicken|Bok Choy|Steamed Rice|Scallion", "None", "Chinese", "Non-Vegetarian"], ["Chilli Tofu and Broccoli Snack Plate with Buckwheat Noodles", "Grain", 223, 23.5, 26.8, 6.2, 7.7, 3.8, 260, 0, "Snack", 250, "Tofu|Broccoli|Buckwheat Noodles|Chilli", "Gluten", "Chinese", "Vegetarian"], ["Ginger Fish and Carrot Breakfast Bowl with Corn", "Protein/Meat", 316, 28.7, 37.9, 8.8, 10.7, 6.6, 146, 77, "Breakfast", 0, "Fish|Carrot|Corn|Ginger", "None", "Chinese", "Non-Vegetarian"], ["Garlic Prawn with Chinese Cabbage and Vegetable Rice", "Protein/Meat", 485, 25.8, 58.2, 13.6, 12.8, 8.8, 419, 95, "Lunch", 250, "Prawn|Chinese Cabbage|Vegetable Rice|Garlic", "None", "Chinese", "Non-Vegetarian"], ["Black Pepper Beef with Spinach and Rice Noodles", "Protein/Meat", 410, 26.8, 49.2, 11.5, 8.1, 4.8, 170, 67, "Dinner", 100, "Beef|Spinach|Rice Noodles|Black Pepper", "None", "Chinese", "Non-Vegetarian"], ["Steamed Egg and Bell Pepper Snack Plate with Wholegrain Noodles", "Grain", 173, 16.4, 20.8, 4.8, 3.3, 7.5, 604, 0, "Snack", 150, "Egg|Bell Pepper|Wholegrain Noodles|Steamed", "Gluten", "Chinese", "Vegetarian"], ["Light Soy Tempeh and Green Beans Breakfast Bowl with Sweet Potato", "Grain", 356, 22.7, 42.7, 10.0, 7.9, 3.7, 430, 0, "Breakfast", 0, "Tempeh|Green Beans|Sweet Potato|Light Soy", "Gluten", "Chinese", "Vegetarian"], ["Five Spice Edamame with Bok Choy and Corn", "Grain", 527, 20.2, 63.2, 14.8, 13.0, 4.6, 383, 0, "Lunch", 200, "Edamame|Bok Choy|Corn|Five Spice", "None", "Chinese", "Vegetarian"], ["Scallion Mushroom with Snow Peas and Brown Rice", "Grain", 482, 9.8, 57.8, 13.5, 7.9, 8.5, 105, 0, "Dinner", 100, "Mushroom|Snow Peas|Brown Rice|Scallion", "None", "Chinese", "Vegetarian"], ["Chilli Turkey and Mushroom Snack Plate with Rice Noodles", "Protein/Meat", 189, 33.9, 22.7, 5.3, 10.9, 3.4, 591, 12, "Snack", 250, "Turkey|Mushroom|Rice Noodles|Chilli", "None", "Chinese", "Non-Vegetarian"], ["Ginger Chicken and Carrot Breakfast Bowl with Quinoa", "Protein/Meat", 299, 31.8, 35.9, 8.4, 8.5, 6.4, 493, 6, "Breakfast", 200, "Chicken|Carrot|Quinoa|Ginger", "None", "Chinese", "Non-Vegetarian"], ["Garlic Tofu with Bean Sprouts and Sweet Potato", "Grain", 441, 18.8, 52.9, 12.3, 10.8, 2.8, 295, 0, "Lunch", 250, "Tofu|Bean Sprouts|Sweet Potato|Garlic", "None", "Chinese", "Vegetarian"], ["Black Pepper Fish with Bell Pepper and Buckwheat Noodles", "Protein/Meat", 517, 31.6, 62.0, 14.5, 5.9, 2.2, 199, 43, "Dinner", 0, "Fish|Bell Pepper|Buckwheat Noodles|Black Pepper", "Gluten", "Chinese", "Non-Vegetarian"], ["Steamed Prawn and Green Beans Snack Plate with Millet", "Protein/Meat", 169, 22.3, 20.3, 4.7, 4.7, 7.5, 177, 16, "Snack", 0, "Prawn|Green Beans|Millet|Steamed", "None", "Chinese", "Non-Vegetarian"], ["Light Soy Beef and Broccoli Breakfast Bowl with Wholegrain Noodles", "Protein/Meat", 342, 33.2, 41.0, 9.6, 11.9, 7.6, 387, 49, "Breakfast", 150, "Beef|Broccoli|Wholegrain Noodles|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Egg with Snow Peas and Quinoa", "Grain", 406, 15.6, 48.7, 11.4, 8.9, 7.2, 494, 0, "Lunch", 0, "Egg|Snow Peas|Quinoa|Five Spice", "None", "Chinese", "Vegetarian"], ["Scallion Tempeh with Mushroom and Steamed Rice", "Grain", 525, 22.5, 63.0, 14.7, 4.6, 2.7, 297, 0, "Dinner", 150, "Tempeh|Mushroom|Steamed Rice|Scallion", "None", "Chinese", "Vegetarian"], ["Chilli Edamame and Chinese Cabbage Snack Plate with Buckwheat Noodles", "Grain", 223, 21.2, 26.8, 6.2, 5.3, 7.3, 380, 0, "Snack", 100, "Edamame|Chinese Cabbage|Buckwheat Noodles|Chilli", "Gluten", "Chinese", "Vegetarian"], ["Ginger Mushroom and Spinach Breakfast Bowl with Corn", "Grain", 359, 10.9, 43.1, 10.1, 10.5, 9.3, 591, 0, "Breakfast", 200, "Mushroom|Spinach|Corn|Ginger", "None", "Chinese", "Vegetarian"], ["Garlic Turkey with Bean Sprouts and Vegetable Rice", "Protein/Meat", 509, 36.8, 61.1, 14.3, 8.3, 4.6, 455, 62, "Lunch", 100, "Turkey|Bean Sprouts|Vegetable Rice|Garlic", "None", "Chinese", "Non-Vegetarian"], ["Black Pepper Chicken with Bok Choy and Rice Noodles", "Protein/Meat", 426, 30.4, 51.1, 11.9, 10.3, 3.9, 592, 63, "Dinner", 250, "Chicken|Bok Choy|Rice Noodles|Black Pepper", "None", "Chinese", "Non-Vegetarian"], ["Steamed Tofu and Broccoli Snack Plate with Steamed Rice", "Grain", 160, 16.9, 19.2, 4.5, 10.0, 1.8, 351, 0, "Snack", 150, "Tofu|Broccoli|Steamed Rice|Steamed", "None", "Chinese", "Vegetarian"], ["Light Soy Fish and Snow Peas Breakfast Bowl with Millet", "Protein/Meat", 279, 25.3, 33.5, 7.8, 3.3, 3.2, 138, 12, "Breakfast", 250, "Fish|Snow Peas|Millet|Light Soy", "Gluten", "Chinese", "Non-Vegetarian"], ["Five Spice Prawn with Carrot and Corn", "Protein/Meat", 392, 20.9, 47.0, 11.0, 9.6, 2.1, 509, 47, "Lunch", 150, "Prawn|Carrot|Corn|Five Spice", "None", "Chinese", "Non-Vegetarian"], ["Scallion Beef with Chinese Cabbage and Brown Rice", "Protein/Meat", 429, 28.0, 51.5, 12.0, 7.4, 4.6, 222, 61, "Dinner", 200, "Beef|Chinese Cabbage|Brown Rice|Scallion", "None", "Chinese", "Non-Vegetarian"], ["Chilli Egg and Spinach Snack Plate with Rice Noodles", "Grain", 173, 16.4, 20.8, 4.8, 9.2, 3.9, 498, 0, "Snack", 200, "Egg|Spinach|Rice Noodles|Chilli", "None", "Chinese", "Vegetarian"], ["Ginger Tempeh and Bell Pepper Breakfast Bowl with Quinoa", "Grain", 288, 18.3, 34.6, 8.1, 8.4, 3.1, 624, 0, "Breakfast", 150, "Tempeh|Bell Pepper|Quinoa|Ginger", "None", "Chinese", "Vegetarian"], ["Garlic Edamame with Green Beans and Sweet Potato", "Grain", 491, 18.8, 58.9, 13.7, 12.2, 9.1, 544, 0, "Lunch", 100, "Edamame|Green Beans|Sweet Potato|Garlic", "None", "Chinese", "Vegetarian"], ["Black Pepper Mushroom with Bok Choy and Vegetable Rice", "Grain", 433, 8.8, 52.0, 12.1, 5.1, 6.1, 297, 0, "Dinner", 250, "Mushroom|Bok Choy|Vegetable Rice|Black Pepper", "None", "Chinese", "Vegetarian"], ["Steamed Turkey and Mushroom Snack Plate with Brown Rice", "Protein/Meat", 158, 28.3, 19.0, 4.4, 6.5, 5.5, 516, 0, "Snack", 200, "Turkey|Mushroom|Brown Rice|Steamed", "None", "Chinese", "Non-Vegetarian"], ["Tikka Chicken with Spinach and Brown Rice", "Protein/Meat", 390, 29.0, 46.8, 10.9, 3.4, 5.5, 595, 74, "Lunch", 150, "Chicken|Spinach|Brown Rice|Tikka", "None", "Indian", "Non-Vegetarian"], ["Masala Light Paneer with Cauliflower and Wholemeal Roti", "Dairy", 516, 20.0, 61.9, 14.4, 9.6, 5.3, 107, 0, "Dinner", 0, "Paneer|Cauliflower|Wholemeal Roti|Masala Light", "Dairy|Gluten", "Indian", "Vegetarian"], ["Tandoori Tofu and Okra Snack Plate with Quinoa", "Grain", 194, 20.4, 23.3, 5.4, 11.2, 3.2, 570, 0, "Snack", 250, "Tofu|Okra|Quinoa|Tandoori", "None", "Indian", "Vegetarian"], ["Palak Lentil and Peas Breakfast Bowl with Chapati", "Grain", 287, 14.8, 34.4, 8.0, 8.3, 5.1, 593, 0, "Breakfast", 100, "Lentil|Peas|Chapati|Palak", "Gluten", "Indian", "Vegetarian"], ["Tamarind Chickpea with Eggplant and Dosa", "Grain", 482, 15.4, 57.8, 13.5, 9.4, 8.8, 247, 0, "Lunch", 150, "Chickpea|Eggplant|Dosa|Tamarind", "None", "Indian", "Vegetarian"], ["Cumin Fish with Pumpkin and Barley", "Protein/Meat", 490, 30.0, 58.8, 13.7, 10.7, 7.5, 263, 14, "Dinner", 200, "Fish|Pumpkin|Barley|Cumin", "Gluten", "Indian", "Non-Vegetarian"], ["Coriander Egg and Green Beans Snack Plate with Vegetable Pulao", "Grain", 222, 21.0, 26.6, 6.2, 13.5, 10.3, 604, 0, "Snack", 100, "Egg|Green Beans|Vegetable Pulao|Coriander", "None", "Indian", "Vegetarian"], ["Pepper Tempeh and Tomato Breakfast Bowl with Quinoa", "Grain", 314, 20.0, 37.7, 8.8, 10.2, 4.3, 540, 0, "Breakfast", 100, "Tempeh|Tomato|Quinoa|Pepper", "None", "Indian", "Vegetarian"], ["Tikka Bean with Spinach and Idli", "Grain", 515, 16.4, 61.8, 14.4, 10.7, 2.2, 259, 0, "Lunch", 200, "Bean|Spinach|Idli|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Prawn with Carrot and Dosa", "Protein/Meat", 474, 24.2, 56.9, 13.3, 10.7, 6.9, 399, 63, "Dinner", 250, "Prawn|Carrot|Dosa|Masala Light", "None", "Indian", "Non-Vegetarian"], ["Tandoori Chicken and Peas Snack Plate with Sweet Potato", "Protein/Meat", 161, 29.7, 19.3, 4.5, 11.0, 6.6, 624, 84, "Snack", 100, "Chicken|Peas|Sweet Potato|Tandoori", "None", "Indian", "Non-Vegetarian"], ["Palak Paneer and Eggplant Breakfast Bowl with Vegetable Pulao", "Dairy", 341, 19.7, 40.9, 9.5, 12.1, 8.9, 441, 0, "Breakfast", 200, "Paneer|Eggplant|Vegetable Pulao|Palak", "Dairy", "Indian", "Vegetarian"], ["Tamarind Tofu with Cabbage and Wholemeal Roti", "Grain", 442, 18.8, 53.0, 12.4, 10.4, 4.6, 453, 0, "Lunch", 100, "Tofu|Cabbage|Wholemeal Roti|Tamarind", "Gluten", "Indian", "Vegetarian"], ["Cumin Lentil with Green Beans and Millet", "Grain", 552, 19.1, 66.2, 15.5, 10.0, 2.9, 558, 0, "Dinner", 250, "Lentil|Green Beans|Millet|Cumin", "None", "Indian", "Vegetarian"], ["Coriander Chickpea and Tomato Snack Plate with Barley", "Grain", 193, 15.3, 23.2, 5.4, 11.3, 4.9, 253, 0, "Snack", 150, "Chickpea|Tomato|Barley|Coriander", "Gluten", "Indian", "Vegetarian"], ["Pepper Fish and Cauliflower Breakfast Bowl with Sweet Potato", "Protein/Meat", 383, 34.8, 46.0, 10.7, 9.9, 5.4, 397, 42, "Breakfast", 200, "Fish|Cauliflower|Sweet Potato|Pepper", "None", "Indian", "Non-Vegetarian"], ["Tikka Egg with Okra and Brown Rice", "Grain", 405, 15.5, 48.6, 11.3, 9.2, 7.0, 483, 0, "Lunch", 250, "Egg|Okra|Brown Rice|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Tempeh with Carrot and Wholemeal Roti", "Grain", 492, 21.1, 59.0, 13.8, 8.1, 2.9, 567, 0, "Dinner", 250, "Tempeh|Carrot|Wholemeal Roti|Masala Light", "Gluten", "Indian", "Vegetarian"], ["Tandoori Bean and Pumpkin Snack Plate with Quinoa", "Grain", 200, 15.8, 24.0, 5.6, 10.9, 7.8, 190, 0, "Snack", 250, "Bean|Pumpkin|Quinoa|Tandoori", "None", "Indian", "Vegetarian"], ["Palak Prawn and Cabbage Breakfast Bowl with Chapati", "Protein/Meat", 277, 21.0, 33.2, 7.8, 4.6, 2.4, 502, 66, "Breakfast", 0, "Prawn|Cabbage|Chapati|Palak", "Gluten", "Indian", "Non-Vegetarian"], ["Tamarind Chicken with Green Beans and Dosa", "Protein/Meat", 459, 34.1, 55.1, 12.9, 5.4, 4.7, 558, 26, "Lunch", 100, "Chicken|Green Beans|Dosa|Tamarind", "None", "Indian", "Non-Vegetarian"], ["Cumin Paneer with Spinach and Brown Rice", "Dairy", 432, 16.8, 51.8, 12.1, 4.6, 3.1, 641, 0, "Dinner", 200, "Paneer|Spinach|Brown Rice|Cumin", "Dairy", "Indian", "Vegetarian"], ["Coriander Tofu and Cauliflower Snack Plate with Millet", "Grain", 215, 22.6, 25.8, 6.0, 5.9, 7.0, 406, 0, "Snack", 0, "Tofu|Cauliflower|Millet|Coriander", "None", "Indian", "Vegetarian"], ["Pepper Lentil and Okra Breakfast Bowl with Quinoa", "Grain", 363, 18.7, 43.6, 10.2, 6.9, 7.8, 634, 0, "Breakfast", 100, "Lentil|Okra|Quinoa|Pepper", "None", "Indian", "Vegetarian"], ["Tikka Chickpea with Peas and Idli", "Grain", 393, 12.5, 47.2, 11.0, 4.6, 7.4, 321, 0, "Lunch", 200, "Chickpea|Peas|Idli|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Fish with Eggplant and Dosa", "Protein/Meat", 402, 24.6, 48.2, 11.3, 5.4, 4.1, 114, 86, "Dinner", 200, "Fish|Eggplant|Dosa|Masala Light", "None", "Indian", "Non-Vegetarian"], ["Tandoori Egg and Pumpkin Snack Plate with Sweet Potato", "Grain", 178, 16.8, 21.4, 5.0, 11.4, 5.8, 525, 0, "Snack", 150, "Egg|Pumpkin|Sweet Potato|Tandoori", "None", "Indian", "Vegetarian"], ["Palak Tempeh and Tomato Breakfast Bowl with Vegetable Pulao", "Grain", 293, 18.7, 35.2, 8.2, 10.7, 4.9, 142, 0, "Breakfast", 150, "Tempeh|Tomato|Vegetable Pulao|Palak", "None", "Indian", "Vegetarian"], ["Tamarind Bean with Spinach and Chapati", "Grain", 433, 13.8, 52.0, 12.1, 4.1, 3.3, 373, 0, "Lunch", 200, "Bean|Spinach|Chapati|Tamarind", "Gluten", "Indian", "Vegetarian"], ["Cumin Prawn with Cauliflower and Idli", "Protein/Meat", 448, 22.9, 53.8, 12.5, 4.7, 2.4, 290, 66, "Dinner", 150, "Prawn|Cauliflower|Idli|Cumin", "None", "Indian", "Non-Vegetarian"], ["Coriander Chicken and Carrot Snack Plate with Barley", "Protein/Meat", 200, 36.9, 24.0, 5.6, 8.2, 7.0, 137, 90, "Snack", 0, "Chicken|Carrot|Barley|Coriander", "Gluten", "Indian", "Non-Vegetarian"], ["Pepper Paneer and Peas Breakfast Bowl with Sweet Potato", "Dairy", 348, 20.0, 41.8, 9.7, 3.8, 4.2, 127, 0, "Breakfast", 250, "Paneer|Peas|Sweet Potato|Pepper", "Dairy", "Indian", "Vegetarian"], ["Tikka Tofu with Eggplant and Brown Rice", "Grain", 509, 21.7, 61.1, 14.3, 13.8, 3.6, 198, 0, "Lunch", 150, "Tofu|Eggplant|Brown Rice|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Lentil with Cabbage and Wholemeal Roti", "Grain", 476, 16.5, 57.1, 13.3, 11.0, 3.5, 553, 0, "Dinner", 100, "Lentil|Cabbage|Wholemeal Roti|Masala Light", "Gluten", "Indian", "Vegetarian"], ["Tandoori Chickpea and Green Beans Snack Plate with Quinoa", "Grain", 185, 14.6, 22.2, 5.2, 10.6, 3.5, 620, 0, "Snack", 100, "Chickpea|Green Beans|Quinoa|Tandoori", "None", "Indian", "Vegetarian"], ["Palak Fish and Tomato Breakfast Bowl with Barley", "Protein/Meat", 369, 33.6, 44.3, 10.3, 4.1, 8.0, 260, 93, "Breakfast", 0, "Fish|Tomato|Barley|Palak", "Gluten", "Indian", "Non-Vegetarian"], ["Tamarind Egg with Okra and Vegetable Pulao", "Grain", 461, 17.7, 55.3, 12.9, 12.2, 4.9, 187, 0, "Lunch", 0, "Egg|Okra|Vegetable Pulao|Tamarind", "None", "Indian", "Vegetarian"], ["Cumin Tempeh with Carrot and Brown Rice", "Grain", 559, 24.0, 67.1, 15.7, 13.2, 8.9, 362, 0, "Dinner", 150, "Tempeh|Carrot|Brown Rice|Cumin", "None", "Indian", "Vegetarian"], ["Coriander Bean and Peas Snack Plate with Millet", "Grain", 171, 13.5, 20.5, 4.8, 6.6, 6.1, 219, 0, "Snack", 0, "Bean|Peas|Millet|Coriander", "None", "Indian", "Vegetarian"], ["Pepper Prawn and Pumpkin Breakfast Bowl with Quinoa", "Protein/Meat", 377, 28.6, 45.2, 10.6, 10.8, 7.9, 615, 36, "Breakfast", 0, "Prawn|Pumpkin|Quinoa|Pepper", "None", "Indian", "Non-Vegetarian"], ["Tikka Chicken with Cabbage and Idli", "Protein/Meat", 456, 33.9, 54.7, 12.8, 11.1, 8.1, 546, 57, "Lunch", 200, "Chicken|Cabbage|Idli|Tikka", "None", "Indian", "Non-Vegetarian"], ["Masala Light Paneer with Green Beans and Dosa", "Dairy", 554, 21.5, 66.5, 15.5, 10.0, 7.9, 596, 0, "Dinner", 100, "Paneer|Green Beans|Dosa|Masala Light", "Dairy", "Indian", "Vegetarian"], ["Tandoori Tofu and Spinach Snack Plate with Wholemeal Roti", "Grain", 185, 19.5, 22.2, 5.2, 9.8, 6.9, 134, 0, "Snack", 150, "Tofu|Spinach|Wholemeal Roti|Tandoori", "Gluten", "Indian", "Vegetarian"], ["Palak Lentil and Cauliflower Breakfast Bowl with Millet", "Grain", 293, 15.1, 35.2, 8.2, 9.7, 3.3, 203, 0, "Breakfast", 200, "Lentil|Cauliflower|Millet|Palak", "None", "Indian", "Vegetarian"], ["Tamarind Chickpea with Okra and Chapati", "Grain", 417, 13.3, 50.0, 11.7, 5.5, 2.8, 121, 0, "Lunch", 200, "Chickpea|Okra|Chapati|Tamarind", "Gluten", "Indian", "Vegetarian"], ["Cumin Fish with Eggplant and Idli", "Protein/Meat", 487, 29.8, 58.4, 13.6, 6.9, 3.5, 390, 84, "Dinner", 200, "Fish|Eggplant|Idli|Cumin", "None", "Indian", "Non-Vegetarian"], ["Coriander Egg and Pumpkin Snack Plate with Barley", "Grain", 163, 15.5, 19.6, 4.6, 5.4, 5.0, 549, 0, "Snack", 250, "Egg|Pumpkin|Barley|Coriander", "Gluten", "Indian", "Vegetarian"], ["Pepper Tempeh and Cabbage Breakfast Bowl with Sweet Potato", "Grain", 329, 20.9, 39.5, 9.2, 12.3, 4.6, 312, 0, "Breakfast", 150, "Tempeh|Cabbage|Sweet Potato|Pepper", "None", "Indian", "Vegetarian"], ["Tikka Bean with Tomato and Brown Rice", "Grain", 400, 12.8, 48.0, 11.2, 7.2, 6.0, 635, 0, "Lunch", 100, "Bean|Tomato|Brown Rice|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Prawn with Spinach and Chapati", "Protein/Meat", 486, 24.8, 58.3, 13.6, 7.2, 4.5, 126, 58, "Dinner", 250, "Prawn|Spinach|Chapati|Masala Light", "Gluten", "Indian", "Non-Vegetarian"], ["Tandoori Chicken and Cauliflower Snack Plate with Dosa", "Protein/Meat", 221, 40.7, 26.5, 6.2, 6.2, 6.5, 497, 7, "Snack", 0, "Chicken|Cauliflower|Dosa|Tandoori", "None", "Indian", "Non-Vegetarian"], ["Palak Paneer and Carrot Breakfast Bowl with Barley", "Dairy", 346, 19.9, 41.5, 9.7, 10.4, 8.9, 505, 0, "Breakfast", 250, "Paneer|Carrot|Barley|Palak", "Dairy|Gluten", "Indian", "Vegetarian"], ["Tamarind Tofu with Peas and Vegetable Pulao", "Grain", 482, 20.5, 57.8, 13.5, 10.0, 7.1, 529, 0, "Lunch", 150, "Tofu|Peas|Vegetable Pulao|Tamarind", "None", "Indian", "Vegetarian"], ["Cumin Lentil with Eggplant and Brown Rice", "Grain", 474, 16.5, 56.9, 13.3, 6.0, 7.2, 580, 0, "Dinner", 250, "Lentil|Eggplant|Brown Rice|Cumin", "None", "Indian", "Vegetarian"], ["Coriander Chickpea and Green Beans Snack Plate with Millet", "Grain", 179, 14.1, 21.5, 5.0, 10.2, 8.0, 621, 0, "Snack", 0, "Chickpea|Green Beans|Millet|Coriander", "None", "Indian", "Vegetarian"], ["Pepper Fish and Tomato Breakfast Bowl with Quinoa", "Protein/Meat", 304, 27.6, 36.5, 8.5, 11.3, 4.1, 279, 89, "Breakfast", 250, "Fish|Tomato|Quinoa|Pepper", "None", "Indian", "Non-Vegetarian"], ["Tikka Egg with Spinach and Sweet Potato", "Grain", 500, 19.1, 60.0, 14.0, 12.5, 5.7, 486, 0, "Lunch", 100, "Egg|Spinach|Sweet Potato|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Tempeh with Okra and Vegetable Pulao", "Grain", 578, 24.8, 69.4, 16.2, 13.1, 3.7, 606, 0, "Dinner", 150, "Tempeh|Okra|Vegetable Pulao|Masala Light", "None", "Indian", "Vegetarian"], ["Tandoori Bean and Carrot Snack Plate with Wholemeal Roti", "Grain", 190, 15.0, 22.8, 5.3, 7.4, 3.9, 507, 0, "Snack", 100, "Bean|Carrot|Wholemeal Roti|Tandoori", "Gluten", "Indian", "Vegetarian"], ["Palak Prawn and Peas Breakfast Bowl with Millet", "Protein/Meat", 322, 24.4, 38.6, 9.0, 7.4, 7.0, 204, 70, "Breakfast", 150, "Prawn|Peas|Millet|Palak", "None", "Indian", "Non-Vegetarian"], ["Tamarind Chicken with Pumpkin and Chapati", "Protein/Meat", 505, 37.6, 60.6, 14.1, 8.8, 7.0, 496, 36, "Lunch", 100, "Chicken|Pumpkin|Chapati|Tamarind", "Gluten", "Indian", "Non-Vegetarian"], ["Cumin Paneer with Cabbage and Idli", "Dairy", 442, 17.1, 53.0, 12.4, 7.1, 5.4, 485, 0, "Dinner", 100, "Paneer|Cabbage|Idli|Cumin", "Dairy", "Indian", "Vegetarian"], ["Coriander Tofu and Green Beans Snack Plate with Barley", "Grain", 190, 20.0, 22.8, 5.3, 4.8, 8.8, 229, 0, "Snack", 100, "Tofu|Green Beans|Barley|Coriander", "Gluten", "Indian", "Vegetarian"], ["Pepper Lentil and Cauliflower Breakfast Bowl with Wholemeal Roti", "Grain", 357, 18.4, 42.8, 10.0, 7.4, 2.7, 516, 0, "Breakfast", 200, "Lentil|Cauliflower|Wholemeal Roti|Pepper", "Gluten", "Indian", "Vegetarian"], ["Tikka Chickpea with Okra and Quinoa", "Grain", 550, 17.5, 66.0, 15.4, 14.8, 7.9, 641, 0, "Lunch", 150, "Chickpea|Okra|Quinoa|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Fish with Carrot and Chapati", "Protein/Meat", 559, 34.3, 67.1, 15.7, 3.5, 5.6, 536, 64, "Dinner", 0, "Fish|Carrot|Chapati|Masala Light", "Gluten", "Indian", "Non-Vegetarian"], ["Tandoori Egg and Eggplant Snack Plate with Dosa", "Grain", 220, 20.9, 26.4, 6.2, 11.0, 7.1, 383, 0, "Snack", 100, "Egg|Eggplant|Dosa|Tandoori", "None", "Indian", "Vegetarian"], ["Palak Tempeh and Pumpkin Breakfast Bowl with Barley", "Grain", 286, 18.2, 34.3, 8.0, 4.4, 2.1, 256, 0, "Breakfast", 0, "Tempeh|Pumpkin|Barley|Palak", "Gluten", "Indian", "Vegetarian"], ["Tamarind Bean with Cabbage and Vegetable Pulao", "Grain", 502, 16.0, 60.2, 14.1, 6.2, 6.7, 542, 0, "Lunch", 100, "Bean|Cabbage|Vegetable Pulao|Tamarind", "None", "Indian", "Vegetarian"], ["Cumin Prawn with Tomato and Brown Rice", "Protein/Meat", 551, 28.1, 66.1, 15.4, 9.4, 6.1, 298, 96, "Dinner", 100, "Prawn|Tomato|Brown Rice|Cumin", "None", "Indian", "Non-Vegetarian"], ["Coriander Chicken and Spinach Snack Plate with Idli", "Protein/Meat", 177, 32.7, 21.2, 5.0, 5.7, 6.9, 308, 4, "Snack", 0, "Chicken|Spinach|Idli|Coriander", "None", "Indian", "Non-Vegetarian"], ["Pepper Paneer and Cauliflower Breakfast Bowl with Dosa", "Dairy", 375, 21.6, 45.0, 10.5, 13.6, 9.0, 295, 0, "Breakfast", 0, "Paneer|Cauliflower|Dosa|Pepper", "Dairy", "Indian", "Vegetarian"], ["Tikka Tofu with Peas and Sweet Potato", "Grain", 430, 18.3, 51.6, 12.0, 4.9, 6.9, 231, 0, "Lunch", 150, "Tofu|Peas|Sweet Potato|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Lentil with Eggplant and Vegetable Pulao", "Grain", 454, 15.7, 54.5, 12.7, 4.0, 2.8, 574, 0, "Dinner", 150, "Lentil|Eggplant|Vegetable Pulao|Masala Light", "None", "Indian", "Vegetarian"], ["Tandoori Chickpea and Pumpkin Snack Plate with Wholemeal Roti", "Grain", 177, 13.9, 21.2, 5.0, 9.6, 5.2, 549, 0, "Snack", 0, "Chickpea|Pumpkin|Wholemeal Roti|Tandoori", "Gluten", "Indian", "Vegetarian"], ["Palak Fish and Green Beans Breakfast Bowl with Millet", "Protein/Meat", 386, 35.1, 46.3, 10.8, 15.0, 4.8, 305, 17, "Breakfast", 0, "Fish|Green Beans|Millet|Palak", "None", "Indian", "Non-Vegetarian"], ["Tamarind Egg with Tomato and Chapati", "Grain", 428, 16.4, 51.4, 12.0, 7.3, 3.2, 284, 0, "Lunch", 100, "Egg|Tomato|Chapati|Tamarind", "Gluten", "Indian", "Vegetarian"], ["Cumin Tempeh with Spinach and Sweet Potato", "Grain", 484, 20.8, 58.1, 13.6, 10.6, 3.0, 507, 0, "Dinner", 250, "Tempeh|Spinach|Sweet Potato|Cumin", "None", "Indian", "Vegetarian"], ["Coriander Bean and Okra Snack Plate with Brown Rice", "Grain", 178, 14.1, 21.4, 5.0, 10.0, 8.0, 350, 0, "Snack", 150, "Bean|Okra|Brown Rice|Coriander", "None", "Indian", "Vegetarian"], ["Pepper Prawn and Carrot Breakfast Bowl with Wholemeal Roti", "Protein/Meat", 383, 29.0, 46.0, 10.7, 9.1, 10.1, 399, 24, "Breakfast", 200, "Prawn|Carrot|Wholemeal Roti|Pepper", "Gluten", "Indian", "Non-Vegetarian"], ["Tikka Chicken with Peas and Quinoa", "Protein/Meat", 387, 28.8, 46.4, 10.8, 3.1, 6.1, 353, 48, "Lunch", 100, "Chicken|Peas|Quinoa|Tikka", "None", "Indian", "Non-Vegetarian"], ["Masala Light Paneer with Cabbage and Chapati", "Dairy", 461, 17.9, 55.3, 12.9, 5.3, 5.9, 415, 0, "Dinner", 100, "Paneer|Cabbage|Chapati|Masala Light", "Dairy|Gluten", "Indian", "Vegetarian"], ["Tandoori Tofu and Green Beans Snack Plate with Dosa", "Grain", 191, 20.1, 22.9, 5.3, 9.4, 8.0, 566, 0, "Snack", 100, "Tofu|Green Beans|Dosa|Tandoori", "None", "Indian", "Vegetarian"], ["Palak Lentil and Tomato Breakfast Bowl with Barley", "Grain", 275, 14.2, 33.0, 7.7, 8.8, 2.0, 213, 0, "Breakfast", 200, "Lentil|Tomato|Barley|Palak", "Gluten", "Indian", "Vegetarian"], ["Tamarind Chickpea with Cauliflower and Millet", "Grain", 491, 15.7, 58.9, 13.7, 4.5, 5.6, 141, 0, "Lunch", 100, "Chickpea|Cauliflower|Millet|Tamarind", "None", "Indian", "Vegetarian"], ["Cumin Fish with Okra and Quinoa", "Protein/Meat", 571, 34.9, 68.5, 16.0, 4.7, 5.5, 167, 48, "Dinner", 250, "Fish|Okra|Quinoa|Cumin", "None", "Indian", "Non-Vegetarian"], ["Coriander Egg and Carrot Snack Plate with Idli", "Grain", 207, 19.6, 24.8, 5.8, 8.4, 3.6, 290, 0, "Snack", 0, "Egg|Carrot|Idli|Coriander", "None", "Indian", "Vegetarian"], ["Pepper Tempeh and Eggplant Breakfast Bowl with Dosa", "Grain", 287, 18.3, 34.4, 8.0, 5.6, 5.2, 410, 0, "Breakfast", 200, "Tempeh|Eggplant|Dosa|Pepper", "None", "Indian", "Vegetarian"], ["Tikka Bean with Pumpkin and Sweet Potato", "Grain", 435, 13.9, 52.2, 12.2, 8.7, 3.3, 414, 0, "Lunch", 100, "Bean|Pumpkin|Sweet Potato|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Prawn with Cabbage and Vegetable Pulao", "Protein/Meat", 567, 28.9, 68.0, 15.9, 7.2, 9.8, 634, 30, "Dinner", 100, "Prawn|Cabbage|Vegetable Pulao|Masala Light", "None", "Indian", "Non-Vegetarian"], ["Tandoori Chicken and Spinach Snack Plate with Wholemeal Roti", "Protein/Meat", 187, 34.5, 22.4, 5.2, 12.4, 5.4, 246, 10, "Snack", 0, "Chicken|Spinach|Wholemeal Roti|Tandoori", "Gluten", "Indian", "Non-Vegetarian"], ["Palak Paneer and Cauliflower Breakfast Bowl with Idli", "Dairy", 381, 21.9, 45.7, 10.7, 14.0, 4.9, 249, 0, "Breakfast", 0, "Paneer|Cauliflower|Idli|Palak", "Dairy", "Indian", "Vegetarian"], ["Tamarind Tofu with Okra and Barley", "Grain", 540, 23.0, 64.8, 15.1, 9.2, 5.9, 458, 0, "Lunch", 0, "Tofu|Okra|Barley|Tamarind", "Gluten", "Indian", "Vegetarian"], ["Cumin Lentil with Peas and Sweet Potato", "Grain", 412, 14.3, 49.4, 11.5, 8.2, 4.0, 153, 0, "Dinner", 200, "Lentil|Peas|Sweet Potato|Cumin", "None", "Indian", "Vegetarian"], ["Coriander Chickpea and Eggplant Snack Plate with Brown Rice", "Grain", 191, 15.1, 22.9, 5.3, 4.1, 4.7, 403, 0, "Snack", 0, "Chickpea|Eggplant|Brown Rice|Coriander", "None", "Indian", "Vegetarian"], ["Pepper Fish and Pumpkin Breakfast Bowl with Wholemeal Roti", "Protein/Meat", 330, 30.0, 39.6, 9.2, 12.4, 3.0, 271, 82, "Breakfast", 100, "Fish|Pumpkin|Wholemeal Roti|Pepper", "Gluten", "Indian", "Non-Vegetarian"], ["Tikka Egg with Green Beans and Quinoa", "Grain", 496, 19.0, 59.5, 13.9, 9.5, 5.2, 516, 0, "Lunch", 100, "Egg|Green Beans|Quinoa|Tikka", "None", "Indian", "Vegetarian"], ["Masala Light Tempeh with Tomato and Chapati", "Grain", 507, 21.7, 60.8, 14.2, 11.0, 9.2, 600, 0, "Dinner", 200, "Tempeh|Tomato|Chapati|Masala Light", "Gluten", "Indian", "Vegetarian"], ["Tandoori Bean and Spinach Snack Plate with Vegetable Pulao", "Grain", 196, 15.4, 23.5, 5.5, 12.5, 8.0, 259, 0, "Snack", 100, "Bean|Spinach|Vegetable Pulao|Tandoori", "None", "Indian", "Vegetarian"], ["Palak Prawn and Carrot Breakfast Bowl with Brown Rice", "Protein/Meat", 278, 21.1, 33.4, 7.8, 10.1, 6.6, 637, 65, "Breakfast", 250, "Prawn|Carrot|Brown Rice|Palak", "None", "Indian", "Non-Vegetarian"], ["Herb Chicken with Spinach and Wholewheat Pasta", "Protein/Meat", 439, 31.4, 52.7, 12.3, 8.2, 7.5, 169, 19, "Dinner", 100, "Chicken|Spinach|Wholewheat Pasta|Herb", "Gluten", "Italian", "Non-Vegetarian"], ["Tomato Basil Salmon and Tomato Snack Plate with Brown Rice", "Protein/Meat", 170, 28.6, 20.4, 4.8, 7.2, 4.0, 133, 9, "Snack", 100, "Salmon|Tomato|Brown Rice|Tomato Basil", "None", "Italian", "Non-Vegetarian"], ["Lemon Tofu and Zucchini Breakfast Bowl with Polenta", "Grain", 303, 18.4, 36.4, 8.5, 5.4, 5.7, 124, 0, "Breakfast", 150, "Tofu|Zucchini|Polenta|Lemon", "None", "Italian", "Vegetarian"], ["Rosemary White Beans with Mushroom and Wholegrain Bread", "Grain", 507, 16.2, 60.8, 14.2, 9.9, 6.8, 579, 0, "Lunch", 200, "White Beans|Mushroom|Wholegrain Bread|Rosemary", "Gluten", "Italian", "Vegetarian"], ["Baked Chickpea with Bell Pepper and Couscous", "Grain", 575, 17.6, 69.0, 16.1, 9.1, 2.8, 363, 0, "Dinner", 200, "Chickpea|Bell Pepper|Couscous|Baked", "Gluten", "Italian", "Vegetarian"], ["Grilled Tuna and Eggplant Snack Plate with Sweet Potato", "Protein/Meat", 174, 27.4, 20.9, 4.9, 9.7, 4.9, 415, 34, "Snack", 150, "Tuna|Eggplant|Sweet Potato|Grilled", "None", "Italian", "Non-Vegetarian"], ["Pesto Style Egg and Carrot Breakfast Bowl with Vegetable Risotto", "Grain", 278, 15.2, 33.4, 7.8, 5.0, 4.2, 208, 0, "Breakfast", 200, "Egg|Carrot|Vegetable Risotto|Pesto Style", "Dairy", "Italian", "Vegetarian"], ["Oregano Lentil with Green Beans and Polenta", "Grain", 545, 19.7, 65.4, 15.3, 4.8, 3.4, 618, 0, "Lunch", 200, "Lentil|Green Beans|Polenta|Oregano", "None", "Italian", "Vegetarian"], ["Herb Turkey with Spinach and Barley", "Protein/Meat", 492, 34.1, 59.0, 13.8, 5.4, 7.1, 547, 100, "Dinner", 0, "Turkey|Spinach|Barley|Herb", "Gluten", "Italian", "Non-Vegetarian"], ["Tomato Basil Mushroom and Broccoli Snack Plate with Couscous", "Grain", 177, 9.3, 21.2, 5.0, 11.8, 6.6, 590, 0, "Snack", 0, "Mushroom|Broccoli|Couscous|Tomato Basil", "Gluten", "Italian", "Vegetarian"], ["Lemon Chicken and Mushroom Breakfast Bowl with Farro", "Protein/Meat", 352, 37.3, 42.2, 9.9, 3.8, 4.8, 262, 95, "Breakfast", 150, "Chicken|Mushroom|Farro|Lemon", "Gluten", "Italian", "Non-Vegetarian"], ["Rosemary Salmon with Bell Pepper and Vegetable Risotto", "Protein/Meat", 431, 29.3, 51.7, 12.1, 5.2, 4.2, 340, 91, "Lunch", 150, "Salmon|Bell Pepper|Vegetable Risotto|Rosemary", "None", "Italian", "Non-Vegetarian"], ["Baked Tofu with Kale and Brown Rice", "Grain", 488, 19.9, 58.6, 13.7, 8.1, 7.6, 479, 0, "Dinner", 100, "Tofu|Kale|Brown Rice|Baked", "None", "Italian", "Vegetarian"], ["Grilled White Beans and Carrot Snack Plate with Quinoa", "Grain", 197, 15.6, 23.6, 5.5, 5.3, 4.5, 362, 0, "Snack", 250, "White Beans|Carrot|Quinoa|Grilled", "None", "Italian", "Vegetarian"], ["Pesto Style Chickpea and Green Beans Breakfast Bowl with Sweet Potato", "Grain", 321, 14.6, 38.5, 9.0, 11.1, 2.4, 447, 0, "Breakfast", 100, "Chickpea|Green Beans|Sweet Potato|Pesto Style", "Dairy", "Italian", "Vegetarian"], ["Oregano Tuna with Tomato and Farro", "Protein/Meat", 516, 32.9, 61.9, 14.4, 11.9, 9.7, 350, 71, "Lunch", 100, "Tuna|Tomato|Farro|Oregano", "Gluten", "Italian", "Non-Vegetarian"], ["Herb Egg with Zucchini and Wholewheat Pasta", "Grain", 532, 19.5, 63.8, 14.9, 10.0, 3.2, 319, 0, "Dinner", 0, "Egg|Zucchini|Wholewheat Pasta|Herb", "Gluten", "Italian", "Vegetarian"], ["Tomato Basil Lentil and Broccoli Snack Plate with Brown Rice", "Grain", 177, 15.9, 21.2, 5.0, 6.5, 8.2, 602, 0, "Snack", 0, "Lentil|Broccoli|Brown Rice|Tomato Basil", "None", "Italian", "Vegetarian"], ["Lemon Turkey and Eggplant Breakfast Bowl with Polenta", "Protein/Meat", 358, 36.9, 43.0, 10.0, 9.9, 3.2, 410, 13, "Breakfast", 100, "Turkey|Eggplant|Polenta|Lemon", "None", "Italian", "Non-Vegetarian"], ["Rosemary Mushroom with Kale and Wholegrain Bread", "Grain", 386, 8.2, 46.3, 10.8, 7.8, 4.8, 223, 0, "Lunch", 200, "Mushroom|Kale|Wholegrain Bread|Rosemary", "Gluten", "Italian", "Vegetarian"], ["Baked Chicken with Carrot and Couscous", "Protein/Meat", 485, 34.7, 58.2, 13.6, 7.9, 5.3, 361, 70, "Dinner", 200, "Chicken|Carrot|Couscous|Baked", "Gluten", "Italian", "Non-Vegetarian"], ["Grilled Salmon and Spinach Snack Plate with Wholewheat Pasta", "Protein/Meat", 185, 31.2, 22.2, 5.2, 11.1, 2.0, 534, 48, "Snack", 0, "Salmon|Spinach|Wholewheat Pasta|Grilled", "Gluten", "Italian", "Non-Vegetarian"], ["Pesto Style Tofu and Tomato Breakfast Bowl with Quinoa", "Grain", 341, 20.7, 40.9, 9.5, 8.6, 8.4, 413, 0, "Breakfast", 100, "Tofu|Tomato|Quinoa|Pesto Style", "Dairy", "Italian", "Vegetarian"], ["Oregano White Beans with Zucchini and Polenta", "Grain", 457, 14.6, 54.8, 12.8, 12.5, 4.1, 619, 0, "Lunch", 100, "White Beans|Zucchini|Polenta|Oregano", "None", "Italian", "Vegetarian"], ["Herb Chickpea with Mushroom and Barley", "Grain", 568, 17.4, 68.2, 15.9, 7.1, 10.0, 635, 0, "Dinner", 150, "Chickpea|Mushroom|Barley|Herb", "Gluten", "Italian", "Vegetarian"], ["Tomato Basil Tuna and Bell Pepper Snack Plate with Couscous", "Protein/Meat", 171, 27.0, 20.5, 4.8, 9.9, 6.1, 313, 10, "Snack", 0, "Tuna|Bell Pepper|Couscous|Tomato Basil", "Gluten", "Italian", "Non-Vegetarian"], ["Lemon Egg and Eggplant Breakfast Bowl with Farro", "Grain", 302, 16.5, 36.2, 8.5, 5.2, 3.5, 281, 0, "Breakfast", 0, "Egg|Eggplant|Farro|Lemon", "Gluten", "Italian", "Vegetarian"], ["Rosemary Lentil with Green Beans and Vegetable Risotto", "Grain", 405, 14.6, 48.6, 11.3, 8.6, 7.5, 270, 0, "Lunch", 100, "Lentil|Green Beans|Vegetable Risotto|Rosemary", "None", "Italian", "Vegetarian"], ["Baked Turkey with Spinach and Wholegrain Bread", "Protein/Meat", 429, 29.8, 51.5, 12.0, 2.9, 7.4, 303, 22, "Dinner", 250, "Turkey|Spinach|Wholegrain Bread|Baked", "Gluten", "Italian", "Non-Vegetarian"], ["Grilled Mushroom and Tomato Snack Plate with Barley", "Grain", 209, 11.0, 25.1, 5.9, 7.4, 9.2, 273, 0, "Snack", 250, "Mushroom|Tomato|Barley|Grilled", "Gluten", "Italian", "Vegetarian"], ["Pesto Style Chicken and Broccoli Breakfast Bowl with Sweet Potato", "Protein/Meat", 375, 39.8, 45.0, 10.5, 6.0, 5.1, 405, 52, "Breakfast", 150, "Chicken|Broccoli|Sweet Potato|Pesto Style", "Dairy", "Italian", "Non-Vegetarian"], ["Oregano Salmon with Mushroom and Farro", "Protein/Meat", 487, 33.2, 58.4, 13.6, 5.0, 4.6, 229, 15, "Lunch", 150, "Salmon|Mushroom|Farro|Oregano", "Gluten", "Italian", "Non-Vegetarian"], ["Herb Tofu with Bell Pepper and Wholewheat Pasta", "Grain", 573, 23.4, 68.8, 16.0, 9.5, 8.3, 264, 0, "Dinner", 100, "Tofu|Bell Pepper|Wholewheat Pasta|Herb", "Gluten", "Italian", "Vegetarian"], ["Tomato Basil White Beans and Kale Snack Plate with Brown Rice", "Grain", 209, 16.5, 25.1, 5.9, 11.4, 5.6, 603, 0, "Snack", 150, "White Beans|Kale|Brown Rice|Tomato Basil", "None", "Italian", "Vegetarian"], ["Lemon Chickpea and Carrot Breakfast Bowl with Polenta", "Grain", 366, 16.6, 43.9, 10.2, 10.1, 7.2, 132, 0, "Breakfast", 250, "Chickpea|Carrot|Polenta|Lemon", "None", "Italian", "Vegetarian"], ["Rosemary Tuna with Green Beans and Sweet Potato", "Protein/Meat", 390, 24.9, 46.8, 10.9, 2.7, 4.2, 175, 90, "Lunch", 250, "Tuna|Green Beans|Sweet Potato|Rosemary", "None", "Italian", "Non-Vegetarian"], ["Baked Egg with Zucchini and Vegetable Risotto", "Grain", 540, 19.8, 64.8, 15.1, 5.5, 4.7, 267, 0, "Dinner", 150, "Egg|Zucchini|Vegetable Risotto|Baked", "None", "Italian", "Vegetarian"], ["Grilled Lentil and Broccoli Snack Plate with Wholewheat Pasta", "Grain", 161, 14.4, 19.3, 4.5, 6.4, 7.5, 356, 0, "Snack", 250, "Lentil|Broccoli|Wholewheat Pasta|Grilled", "Gluten", "Italian", "Vegetarian"], ["Pesto Style Turkey and Mushroom Breakfast Bowl with Quinoa", "Protein/Meat", 315, 32.4, 37.8, 8.8, 11.2, 6.1, 109, 25, "Breakfast", 100, "Turkey|Mushroom|Quinoa|Pesto Style", "Dairy", "Italian", "Non-Vegetarian"], ["Oregano Mushroom with Eggplant and Polenta", "Grain", 465, 9.9, 55.8, 13.0, 4.0, 8.2, 390, 0, "Lunch", 150, "Mushroom|Eggplant|Polenta|Oregano", "None", "Italian", "Vegetarian"], ["Herb Chicken with Kale and Barley", "Protein/Meat", 506, 36.2, 60.7, 14.2, 3.3, 4.1, 320, 43, "Dinner", 200, "Chicken|Kale|Barley|Herb", "Gluten", "Italian", "Non-Vegetarian"], ["Tomato Basil Salmon and Carrot Snack Plate with Couscous", "Protein/Meat", 206, 34.8, 24.7, 5.8, 11.9, 3.0, 283, 89, "Snack", 250, "Salmon|Carrot|Couscous|Tomato Basil", "Gluten", "Italian", "Non-Vegetarian"], ["Lemon Tofu and Spinach Breakfast Bowl with Brown Rice", "Grain", 327, 19.8, 39.2, 9.2, 3.9, 3.4, 275, 0, "Breakfast", 0, "Tofu|Spinach|Brown Rice|Lemon", "None", "Italian", "Vegetarian"], ["Rosemary White Beans with Tomato and Quinoa", "Grain", 460, 14.7, 55.2, 12.9, 5.6, 8.2, 642, 0, "Lunch", 250, "White Beans|Tomato|Quinoa|Rosemary", "None", "Italian", "Vegetarian"], ["Baked Chickpea with Zucchini and Wholegrain Bread", "Grain", 433, 13.2, 52.0, 12.1, 6.5, 4.5, 205, 0, "Dinner", 250, "Chickpea|Zucchini|Wholegrain Bread|Baked", "Gluten", "Italian", "Vegetarian"], ["Grilled Tuna and Bell Pepper Snack Plate with Barley", "Protein/Meat", 209, 33.0, 25.1, 5.9, 12.0, 5.9, 527, 86, "Snack", 200, "Tuna|Bell Pepper|Barley|Grilled", "Gluten", "Italian", "Non-Vegetarian"], ["Pesto Style Egg and Eggplant Breakfast Bowl with Sweet Potato", "Grain", 305, 16.6, 36.6, 8.5, 3.5, 7.4, 390, 0, "Breakfast", 200, "Egg|Eggplant|Sweet Potato|Pesto Style", "Dairy", "Italian", "Vegetarian"], ["Oregano Lentil with Kale and Farro", "Grain", 518, 18.7, 62.2, 14.5, 6.8, 2.4, 439, 0, "Lunch", 0, "Lentil|Kale|Farro|Oregano", "Gluten", "Italian", "Vegetarian"], ["Herb Turkey with Green Beans and Wholewheat Pasta", "Protein/Meat", 448, 31.1, 53.8, 12.5, 6.9, 3.0, 213, 52, "Dinner", 0, "Turkey|Green Beans|Wholewheat Pasta|Herb", "Gluten", "Italian", "Non-Vegetarian"], ["Tomato Basil Mushroom and Spinach Snack Plate with Wholegrain Bread", "Grain", 222, 11.7, 26.6, 6.2, 9.7, 7.7, 495, 0, "Snack", 150, "Mushroom|Spinach|Wholegrain Bread|Tomato Basil", "Gluten", "Italian", "Vegetarian"], ["Lemon Chicken and Tomato Breakfast Bowl with Couscous", "Protein/Meat", 294, 31.2, 35.3, 8.2, 5.5, 5.1, 458, 6, "Breakfast", 200, "Chicken|Tomato|Couscous|Lemon", "Gluten", "Italian", "Non-Vegetarian"], ["Rosemary Salmon with Broccoli and Sweet Potato", "Protein/Meat", 543, 37.0, 65.2, 15.2, 4.4, 5.9, 348, 49, "Lunch", 0, "Salmon|Broccoli|Sweet Potato|Rosemary", "None", "Italian", "Non-Vegetarian"], ["Baked Tofu with Mushroom and Vegetable Risotto", "Grain", 496, 20.3, 59.5, 13.9, 9.5, 5.0, 590, 0, "Dinner", 200, "Tofu|Mushroom|Vegetable Risotto|Baked", "None", "Italian", "Vegetarian"], ["Grilled White Beans and Bell Pepper Snack Plate with Wholewheat Pasta", "Grain", 159, 12.6, 19.1, 4.5, 9.5, 6.1, 464, 0, "Snack", 200, "White Beans|Bell Pepper|Wholewheat Pasta|Grilled", "Gluten", "Italian", "Vegetarian"], ["Pesto Style Chickpea and Carrot Breakfast Bowl with Quinoa", "Grain", 300, 13.6, 36.0, 8.4, 9.8, 3.2, 417, 0, "Breakfast", 250, "Chickpea|Carrot|Quinoa|Pesto Style", "Dairy", "Italian", "Vegetarian"], ["Oregano Tuna with Green Beans and Polenta", "Protein/Meat", 520, 33.2, 62.4, 14.6, 13.7, 9.9, 578, 73, "Lunch", 250, "Tuna|Green Beans|Polenta|Oregano", "None", "Italian", "Non-Vegetarian"], ["Herb Egg with Spinach and Farro", "Grain", 474, 17.4, 56.9, 13.3, 11.1, 3.3, 196, 0, "Dinner", 150, "Egg|Spinach|Farro|Herb", "Gluten", "Italian", "Vegetarian"], ["Tomato Basil Lentil and Zucchini Snack Plate with Vegetable Risotto", "Grain", 219, 19.6, 26.3, 6.1, 7.6, 9.9, 385, 0, "Snack", 150, "Lentil|Zucchini|Vegetable Risotto|Tomato Basil", "None", "Italian", "Vegetarian"], ["Lemon Turkey and Broccoli Breakfast Bowl with Brown Rice", "Protein/Meat", 368, 37.9, 44.2, 10.3, 6.5, 5.4, 639, 85, "Breakfast", 100, "Turkey|Broccoli|Brown Rice|Lemon", "None", "Italian", "Non-Vegetarian"], ["Rosemary Mushroom with Bell Pepper and Quinoa", "Grain", 438, 9.3, 52.6, 12.3, 3.5, 2.3, 319, 0, "Lunch", 250, "Mushroom|Bell Pepper|Quinoa|Rosemary", "None", "Italian", "Vegetarian"], ["Baked Chicken with Eggplant and Wholegrain Bread", "Protein/Meat", 498, 35.6, 59.8, 13.9, 12.6, 2.7, 523, 40, "Dinner", 250, "Chicken|Eggplant|Wholegrain Bread|Baked", "Gluten", "Italian", "Non-Vegetarian"], ["Grilled Salmon and Kale Snack Plate with Barley", "Protein/Meat", 165, 27.8, 19.8, 4.6, 5.5, 3.9, 557, 87, "Snack", 0, "Salmon|Kale|Barley|Grilled", "Gluten", "Italian", "Non-Vegetarian"], ["Pesto Style Tofu and Carrot Breakfast Bowl with Sweet Potato", "Grain", 359, 21.7, 43.1, 10.1, 11.2, 4.8, 592, 0, "Breakfast", 100, "Tofu|Carrot|Sweet Potato|Pesto Style", "Dairy", "Italian", "Vegetarian"], ["Oregano White Beans with Tomato and Brown Rice", "Grain", 410, 13.1, 49.2, 11.5, 4.1, 4.0, 383, 0, "Lunch", 100, "White Beans|Tomato|Brown Rice|Oregano", "None", "Italian", "Vegetarian"], ["Herb Chickpea with Zucchini and Polenta", "Grain", 404, 12.4, 48.5, 11.3, 2.6, 5.1, 346, 0, "Dinner", 100, "Chickpea|Zucchini|Polenta|Herb", "None", "Italian", "Vegetarian"], ["Tomato Basil Tuna and Broccoli Snack Plate with Wholegrain Bread", "Protein/Meat", 219, 34.6, 26.3, 6.1, 8.9, 9.1, 395, 84, "Snack", 0, "Tuna|Broccoli|Wholegrain Bread|Tomato Basil", "Gluten", "Italian", "Non-Vegetarian"], ["Lemon Egg and Bell Pepper Breakfast Bowl with Couscous", "Grain", 346, 18.9, 41.5, 9.7, 11.8, 4.2, 437, 0, "Breakfast", 250, "Egg|Bell Pepper|Couscous|Lemon", "Gluten", "Italian", "Vegetarian"], ["Rosemary Lentil with Eggplant and Sweet Potato", "Grain", 472, 17.1, 56.6, 13.2, 5.4, 5.6, 599, 0, "Lunch", 100, "Lentil|Eggplant|Sweet Potato|Rosemary", "None", "Italian", "Vegetarian"], ["Baked Turkey with Kale and Vegetable Risotto", "Protein/Meat", 455, 31.6, 54.6, 12.7, 7.1, 1.9, 153, 74, "Dinner", 0, "Turkey|Kale|Vegetable Risotto|Baked", "None", "Italian", "Non-Vegetarian"], ["Grilled Mushroom and Green Beans Snack Plate with Wholewheat Pasta", "Grain", 194, 10.2, 23.3, 5.4, 5.1, 3.1, 457, 0, "Snack", 250, "Mushroom|Green Beans|Wholewheat Pasta|Grilled", "Gluten", "Italian", "Vegetarian"], ["Pesto Style Chicken and Spinach Breakfast Bowl with Barley", "Protein/Meat", 378, 40.0, 45.4, 10.6, 10.7, 5.0, 611, 32, "Breakfast", 100, "Chicken|Spinach|Barley|Pesto Style", "Dairy|Gluten", "Italian", "Non-Vegetarian"], ["Oregano Salmon with Tomato and Couscous", "Protein/Meat", 491, 33.4, 58.9, 13.7, 5.8, 8.0, 495, 59, "Lunch", 100, "Salmon|Tomato|Couscous|Oregano", "Gluten", "Italian", "Non-Vegetarian"], ["Herb Tofu with Mushroom and Farro", "Grain", 472, 19.3, 56.6, 13.2, 6.4, 4.1, 139, 0, "Dinner", 150, "Tofu|Mushroom|Farro|Herb", "Gluten", "Italian", "Vegetarian"], ["Tomato Basil White Beans and Bell Pepper Snack Plate with Vegetable Risotto", "Grain", 198, 15.6, 23.8, 5.5, 6.1, 3.3, 403, 0, "Snack", 250, "White Beans|Bell Pepper|Vegetable Risotto|Tomato Basil", "None", "Italian", "Vegetarian"], ["Lemon Chickpea and Eggplant Breakfast Bowl with Brown Rice", "Grain", 318, 14.4, 38.2, 8.9, 3.6, 2.5, 649, 0, "Breakfast", 250, "Chickpea|Eggplant|Brown Rice|Lemon", "None", "Italian", "Vegetarian"], ["Rosemary Tuna with Carrot and Quinoa", "Protein/Meat", 450, 28.7, 54.0, 12.6, 6.3, 5.2, 163, 93, "Lunch", 0, "Tuna|Carrot|Quinoa|Rosemary", "None", "Italian", "Non-Vegetarian"], ["Baked Egg with Green Beans and Wholegrain Bread", "Grain", 524, 19.3, 62.9, 14.7, 13.4, 3.6, 346, 0, "Dinner", 150, "Egg|Green Beans|Wholegrain Bread|Baked", "Gluten", "Italian", "Vegetarian"], ["Grilled Lentil and Spinach Snack Plate with Farro", "Grain", 158, 14.1, 19.0, 4.4, 6.2, 4.6, 274, 0, "Snack", 250, "Lentil|Spinach|Farro|Grilled", "Gluten", "Italian", "Vegetarian"], ["Pesto Style Turkey and Zucchini Breakfast Bowl with Wholewheat Pasta", "Protein/Meat", 293, 30.2, 35.2, 8.2, 8.2, 5.9, 305, 67, "Breakfast", 0, "Turkey|Zucchini|Wholewheat Pasta|Pesto Style", "Dairy|Gluten", "Italian", "Non-Vegetarian"], ["Oregano Mushroom with Broccoli and Brown Rice", "Grain", 433, 9.2, 52.0, 12.1, 4.4, 2.8, 592, 0, "Lunch", 200, "Mushroom|Broccoli|Brown Rice|Oregano", "None", "Italian", "Vegetarian"], ["Herb Chicken with Mushroom and Polenta", "Protein/Meat", 420, 30.0, 50.4, 11.8, 8.1, 2.6, 558, 41, "Dinner", 0, "Chicken|Mushroom|Polenta|Herb", "None", "Italian", "Non-Vegetarian"], ["Tomato Basil Salmon and Kale Snack Plate with Wholegrain Bread", "Protein/Meat", 209, 35.3, 25.1, 5.9, 13.2, 6.9, 497, 60, "Snack", 200, "Salmon|Kale|Wholegrain Bread|Tomato Basil", "Gluten", "Italian", "Non-Vegetarian"], ["Lemon Tofu and Carrot Breakfast Bowl with Couscous", "Grain", 305, 18.5, 36.6, 8.5, 6.7, 3.0, 303, 0, "Breakfast", 0, "Tofu|Carrot|Couscous|Lemon", "Gluten", "Italian", "Vegetarian"], ["Rosemary White Beans with Green Beans and Sweet Potato", "Grain", 506, 16.2, 60.7, 14.2, 3.4, 2.8, 273, 0, "Lunch", 150, "White Beans|Green Beans|Sweet Potato|Rosemary", "None", "Italian", "Vegetarian"], ["Baked Chickpea with Tomato and Quinoa", "Grain", 467, 14.3, 56.0, 13.1, 7.4, 7.2, 380, 0, "Dinner", 150, "Chickpea|Tomato|Quinoa|Baked", "None", "Italian", "Vegetarian"], ["Grilled Tuna and Zucchini Snack Plate with Polenta", "Protein/Meat", 223, 35.2, 26.8, 6.2, 11.5, 8.2, 128, 9, "Snack", 250, "Tuna|Zucchini|Polenta|Grilled", "None", "Italian", "Non-Vegetarian"], ["Pesto Style Egg and Broccoli Breakfast Bowl with Barley", "Grain", 280, 15.3, 33.6, 7.8, 7.7, 4.8, 184, 0, "Breakfast", 0, "Egg|Broccoli|Barley|Pesto Style", "Dairy|Gluten", "Italian", "Vegetarian"], ["Oregano Lentil with Bell Pepper and Couscous", "Grain", 451, 16.3, 54.1, 12.6, 4.7, 6.1, 383, 0, "Lunch", 100, "Lentil|Bell Pepper|Couscous|Oregano", "Gluten", "Italian", "Vegetarian"], ["Herb Turkey with Eggplant and Farro", "Protein/Meat", 490, 34.0, 58.8, 13.7, 7.7, 7.7, 108, 61, "Dinner", 100, "Turkey|Eggplant|Farro|Herb", "Gluten", "Italian", "Non-Vegetarian"], ["Tomato Basil Mushroom and Kale Snack Plate with Vegetable Risotto", "Grain", 207, 10.9, 24.8, 5.8, 5.2, 7.0, 475, 0, "Snack", 150, "Mushroom|Kale|Vegetable Risotto|Tomato Basil", "None", "Italian", "Vegetarian"], ["Lemon Chicken and Spinach Breakfast Bowl with Brown Rice", "Protein/Meat", 282, 29.9, 33.8, 7.9, 6.1, 6.3, 566, 93, "Breakfast", 100, "Chicken|Spinach|Brown Rice|Lemon", "None", "Italian", "Non-Vegetarian"], ["Rosemary Salmon with Tomato and Barley", "Protein/Meat", 514, 35.0, 61.7, 14.4, 12.0, 7.5, 278, 68, "Lunch", 0, "Salmon|Tomato|Barley|Rosemary", "Gluten", "Italian", "Non-Vegetarian"], ["Baked Tofu with Zucchini and Sweet Potato", "Grain", 538, 21.9, 64.6, 15.1, 14.0, 7.7, 521, 0, "Dinner", 100, "Tofu|Zucchini|Sweet Potato|Baked", "None", "Italian", "Vegetarian"], ["Grilled White Beans and Mushroom Snack Plate with Farro", "Grain", 210, 16.6, 25.2, 5.9, 8.3, 8.6, 187, 0, "Snack", 150, "White Beans|Mushroom|Farro|Grilled", "Gluten", "Italian", "Vegetarian"], ["Pesto Style Chickpea and Bell Pepper Breakfast Bowl with Wholewheat Pasta", "Grain", 296, 13.5, 35.5, 8.3, 11.0, 2.9, 186, 0, "Breakfast", 250, "Chickpea|Bell Pepper|Wholewheat Pasta|Pesto Style", "Dairy|Gluten", "Italian", "Vegetarian"], ["Oregano Tuna with Eggplant and Brown Rice", "Protein/Meat", 554, 35.4, 66.5, 15.5, 5.6, 4.2, 621, 67, "Lunch", 200, "Tuna|Eggplant|Brown Rice|Oregano", "None", "Italian", "Non-Vegetarian"], ["Herb Egg with Carrot and Polenta", "Grain", 408, 15.0, 49.0, 11.4, 9.3, 3.0, 235, 0, "Dinner", 150, "Egg|Carrot|Polenta|Herb", "None", "Italian", "Vegetarian"], ["Tomato Basil Lentil and Green Beans Snack Plate with Wholegrain Bread", "Grain", 214, 19.1, 25.7, 6.0, 6.8, 9.4, 232, 0, "Snack", 0, "Lentil|Green Beans|Wholegrain Bread|Tomato Basil", "Gluten", "Italian", "Vegetarian"], ["Lemon Turkey and Spinach Breakfast Bowl with Vegetable Risotto", "Protein/Meat", 351, 36.1, 42.1, 9.8, 4.0, 9.1, 460, 67, "Breakfast", 150, "Turkey|Spinach|Vegetable Risotto|Lemon", "None", "Italian", "Non-Vegetarian"], ["Rosemary Mushroom with Broccoli and Wholewheat Pasta", "Grain", 441, 9.4, 52.9, 12.3, 7.8, 6.4, 222, 0, "Lunch", 150, "Mushroom|Broccoli|Wholewheat Pasta|Rosemary", "Gluten", "Italian", "Vegetarian"], ["Fajita Chicken and Avocado Snack Plate with Brown Rice", "Protein/Meat", 199, 36.6, 23.9, 5.6, 4.7, 2.7, 440, 51, "Snack", 200, "Chicken|Avocado|Brown Rice|Fajita", "None", "Mexican", "Non-Vegetarian"], ["Salsa Verde Black Beans and Bell Pepper Breakfast Bowl with Corn Tortilla", "Grain", 313, 14.2, 37.6, 8.8, 5.2, 3.7, 362, 0, "Breakfast", 100, "Black Beans|Bell Pepper|Corn Tortilla|Salsa Verde", "None", "Mexican", "Vegetarian"], ["Chipotle Mild Tofu with Tomato and Quinoa", "Grain", 464, 19.7, 55.7, 13.0, 8.8, 2.5, 368, 0, "Lunch", 200, "Tofu|Tomato|Quinoa|Chipotle Mild", "None", "Mexican", "Vegetarian"], ["Lime Cilantro Fish with Lettuce and Sweet Potato", "Protein/Meat", 512, 31.3, 61.4, 14.3, 9.4, 2.2, 141, 29, "Dinner", 0, "Fish|Lettuce|Sweet Potato|Lime Cilantro", "None", "Mexican", "Non-Vegetarian"], ["Cumin Turkey and Zucchini Snack Plate with Corn", "Protein/Meat", 188, 33.7, 22.6, 5.3, 7.9, 8.1, 234, 50, "Snack", 150, "Turkey|Zucchini|Corn|Cumin", "None", "Mexican", "Non-Vegetarian"], ["Pico de Gallo Lentil and Spinach Breakfast Bowl with Millet", "Grain", 353, 18.2, 42.4, 9.9, 8.8, 8.6, 428, 0, "Breakfast", 100, "Lentil|Spinach|Millet|Pico de Gallo", "None", "Mexican", "Vegetarian"], ["Chilli Lime Prawn with Onion and Wholegrain Wrap", "Protein/Meat", 446, 23.7, 53.5, 12.5, 6.3, 5.3, 314, 72, "Lunch", 100, "Prawn|Onion|Wholegrain Wrap|Chilli Lime", "Gluten", "Mexican", "Non-Vegetarian"], ["Tomatillo Egg with Cabbage and Quinoa", "Grain", 456, 16.8, 54.7, 12.8, 8.4, 6.9, 479, 0, "Dinner", 150, "Egg|Cabbage|Quinoa|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Chickpea and Avocado Snack Plate with Barley", "Grain", 224, 17.7, 26.9, 6.3, 12.1, 4.7, 454, 0, "Snack", 0, "Chickpea|Avocado|Barley|Fajita", "Gluten", "Mexican", "Vegetarian"], ["Salsa Verde Beef and Corn Breakfast Bowl with Corn", "Protein/Meat", 271, 26.3, 32.5, 7.6, 3.4, 6.2, 245, 56, "Breakfast", 200, "Beef|Corn|Corn|Salsa Verde", "None", "Mexican", "Non-Vegetarian"], ["Chipotle Mild Chicken with Lettuce and Bean Rice", "Protein/Meat", 410, 30.5, 49.2, 11.5, 6.9, 3.0, 208, 91, "Lunch", 0, "Chicken|Lettuce|Bean Rice|Chipotle Mild", "None", "Mexican", "Non-Vegetarian"], ["Lime Cilantro Black Beans with Zucchini and Wholegrain Wrap", "Grain", 488, 15.0, 58.6, 13.7, 9.9, 8.9, 362, 0, "Dinner", 100, "Black Beans|Zucchini|Wholegrain Wrap|Lime Cilantro", "Gluten", "Mexican", "Vegetarian"], ["Cumin Tofu and Black Beans Snack Plate with Corn Tortilla", "Grain", 163, 17.1, 19.6, 4.6, 10.9, 4.8, 581, 0, "Snack", 150, "Tofu|Black Beans|Corn Tortilla|Cumin", "None", "Mexican", "Vegetarian"], ["Pico de Gallo Fish and Onion Breakfast Bowl with Wholewheat Tortilla", "Protein/Meat", 284, 25.8, 34.1, 8.0, 2.9, 5.4, 374, 25, "Breakfast", 150, "Fish|Onion|Wholewheat Tortilla|Pico de Gallo", "Gluten", "Mexican", "Non-Vegetarian"], ["Chilli Lime Turkey with Cabbage and Millet", "Protein/Meat", 463, 33.5, 55.6, 13.0, 4.9, 2.8, 483, 22, "Lunch", 100, "Turkey|Cabbage|Millet|Chilli Lime", "None", "Mexican", "Non-Vegetarian"], ["Tomatillo Lentil with Bell Pepper and Bean Rice", "Grain", 450, 15.6, 54.0, 12.6, 8.0, 7.2, 235, 0, "Dinner", 0, "Lentil|Bell Pepper|Bean Rice|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Prawn and Tomato Snack Plate with Brown Rice", "Protein/Meat", 214, 28.1, 25.7, 6.0, 14.6, 3.2, 623, 85, "Snack", 0, "Prawn|Tomato|Brown Rice|Fajita", "None", "Mexican", "Non-Vegetarian"], ["Salsa Verde Egg and Corn Breakfast Bowl with Corn Tortilla", "Grain", 316, 17.2, 37.9, 8.8, 3.9, 5.2, 111, 0, "Breakfast", 150, "Egg|Corn|Corn Tortilla|Salsa Verde", "None", "Mexican", "Vegetarian"], ["Chipotle Mild Chickpea with Spinach and Quinoa", "Grain", 409, 13.1, 49.1, 11.5, 6.6, 4.5, 246, 0, "Lunch", 0, "Chickpea|Spinach|Quinoa|Chipotle Mild", "None", "Mexican", "Vegetarian"], ["Lime Cilantro Beef with Black Beans and Sweet Potato", "Protein/Meat", 576, 37.6, 69.1, 16.1, 9.8, 5.7, 176, 33, "Dinner", 0, "Beef|Black Beans|Sweet Potato|Lime Cilantro", "None", "Mexican", "Non-Vegetarian"], ["Cumin Chicken and Onion Snack Plate with Corn", "Protein/Meat", 176, 32.4, 21.1, 4.9, 11.8, 7.4, 253, 42, "Snack", 250, "Chicken|Onion|Corn|Cumin", "None", "Mexican", "Non-Vegetarian"], ["Pico de Gallo Black Beans and Avocado Breakfast Bowl with Brown Rice", "Grain", 389, 17.7, 46.7, 10.9, 11.0, 3.7, 209, 0, "Breakfast", 0, "Black Beans|Avocado|Brown Rice|Pico de Gallo", "None", "Mexican", "Vegetarian"], ["Chilli Lime Tofu with Bell Pepper and Wholewheat Tortilla", "Grain", 491, 20.9, 58.9, 13.7, 5.8, 3.2, 505, 0, "Lunch", 100, "Tofu|Bell Pepper|Wholewheat Tortilla|Chilli Lime", "Gluten", "Mexican", "Vegetarian"], ["Tomatillo Fish with Tomato and Quinoa", "Protein/Meat", 464, 28.4, 55.7, 13.0, 4.3, 5.9, 604, 29, "Dinner", 0, "Fish|Tomato|Quinoa|Tomatillo", "None", "Mexican", "Non-Vegetarian"], ["Fajita Turkey and Lettuce Snack Plate with Barley", "Protein/Meat", 199, 35.6, 23.9, 5.6, 6.4, 8.3, 183, 84, "Snack", 200, "Turkey|Lettuce|Barley|Fajita", "Gluten", "Mexican", "Non-Vegetarian"], ["Salsa Verde Lentil and Zucchini Breakfast Bowl with Corn", "Grain", 353, 18.2, 42.4, 9.9, 7.2, 2.8, 617, 0, "Breakfast", 150, "Lentil|Zucchini|Corn|Salsa Verde", "None", "Mexican", "Vegetarian"], ["Chipotle Mild Prawn with Spinach and Bean Rice", "Protein/Meat", 409, 21.8, 49.1, 11.5, 3.3, 6.0, 542, 50, "Lunch", 0, "Prawn|Spinach|Bean Rice|Chipotle Mild", "None", "Mexican", "Non-Vegetarian"], ["Lime Cilantro Egg with Cabbage and Wholegrain Wrap", "Grain", 518, 19.0, 62.2, 14.5, 6.2, 3.3, 148, 0, "Dinner", 250, "Egg|Cabbage|Wholegrain Wrap|Lime Cilantro", "Gluten", "Mexican", "Vegetarian"], ["Cumin Chickpea and Avocado Snack Plate with Sweet Potato", "Grain", 175, 13.8, 21.0, 4.9, 10.1, 7.8, 446, 0, "Snack", 250, "Chickpea|Avocado|Sweet Potato|Cumin", "None", "Mexican", "Vegetarian"], ["Pico de Gallo Beef and Bell Pepper Breakfast Bowl with Barley", "Protein/Meat", 279, 27.0, 33.5, 7.8, 3.4, 3.3, 207, 25, "Breakfast", 0, "Beef|Bell Pepper|Barley|Pico de Gallo", "Gluten", "Mexican", "Non-Vegetarian"], ["Chilli Lime Chicken with Corn and Millet", "Protein/Meat", 389, 28.9, 46.7, 10.9, 6.2, 4.9, 511, 48, "Lunch", 150, "Chicken|Corn|Millet|Chilli Lime", "None", "Mexican", "Non-Vegetarian"], ["Tomatillo Black Beans with Lettuce and Bean Rice", "Grain", 406, 12.4, 48.7, 11.4, 5.7, 4.3, 342, 0, "Dinner", 250, "Black Beans|Lettuce|Bean Rice|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Tofu and Zucchini Snack Plate with Brown Rice", "Grain", 186, 19.6, 22.3, 5.2, 4.0, 5.7, 106, 0, "Snack", 0, "Tofu|Zucchini|Brown Rice|Fajita", "None", "Mexican", "Vegetarian"], ["Salsa Verde Fish and Black Beans Breakfast Bowl with Corn Tortilla", "Protein/Meat", 364, 33.1, 43.7, 10.2, 9.8, 9.9, 607, 61, "Breakfast", 200, "Fish|Black Beans|Corn Tortilla|Salsa Verde", "None", "Mexican", "Non-Vegetarian"], ["Chipotle Mild Turkey with Onion and Quinoa", "Protein/Meat", 430, 31.1, 51.6, 12.0, 6.5, 2.2, 624, 85, "Lunch", 250, "Turkey|Onion|Quinoa|Chipotle Mild", "None", "Mexican", "Non-Vegetarian"], ["Lime Cilantro Lentil with Cabbage and Millet", "Grain", 480, 16.6, 57.6, 13.4, 12.1, 5.2, 344, 0, "Dinner", 250, "Lentil|Cabbage|Millet|Lime Cilantro", "None", "Mexican", "Vegetarian"], ["Cumin Prawn and Tomato Snack Plate with Wholegrain Wrap", "Protein/Meat", 159, 21.0, 19.1, 4.5, 10.6, 3.0, 331, 76, "Snack", 250, "Prawn|Tomato|Wholegrain Wrap|Cumin", "Gluten", "Mexican", "Non-Vegetarian"], ["Pico de Gallo Egg and Corn Breakfast Bowl with Brown Rice", "Grain", 303, 16.5, 36.4, 8.5, 7.1, 7.5, 122, 0, "Breakfast", 250, "Egg|Corn|Brown Rice|Pico de Gallo", "None", "Mexican", "Vegetarian"], ["Chilli Lime Chickpea with Lettuce and Wholewheat Tortilla", "Grain", 392, 12.5, 47.0, 11.0, 7.2, 5.7, 210, 0, "Lunch", 100, "Chickpea|Lettuce|Wholewheat Tortilla|Chilli Lime", "Gluten", "Mexican", "Vegetarian"], ["Tomatillo Beef with Spinach and Quinoa", "Protein/Meat", 451, 29.5, 54.1, 12.6, 3.7, 3.3, 619, 30, "Dinner", 250, "Beef|Spinach|Quinoa|Tomatillo", "None", "Mexican", "Non-Vegetarian"], ["Fajita Chicken and Black Beans Snack Plate with Barley", "Protein/Meat", 190, 35.0, 22.8, 5.3, 3.8, 8.0, 452, 82, "Snack", 200, "Chicken|Black Beans|Barley|Fajita", "Gluten", "Mexican", "Non-Vegetarian"], ["Salsa Verde Black Beans and Onion Breakfast Bowl with Corn", "Grain", 336, 15.3, 40.3, 9.4, 7.1, 6.7, 421, 0, "Breakfast", 0, "Black Beans|Onion|Corn|Salsa Verde", "None", "Mexican", "Vegetarian"], ["Chipotle Mild Tofu with Avocado and Corn Tortilla", "Grain", 501, 21.3, 60.1, 14.0, 12.1, 8.2, 605, 0, "Lunch", 200, "Tofu|Avocado|Corn Tortilla|Chipotle Mild", "None", "Mexican", "Vegetarian"], ["Lime Cilantro Fish with Bell Pepper and Wholewheat Tortilla", "Protein/Meat", 436, 26.7, 52.3, 12.2, 4.4, 3.9, 243, 21, "Dinner", 0, "Fish|Bell Pepper|Wholewheat Tortilla|Lime Cilantro", "Gluten", "Mexican", "Non-Vegetarian"], ["Cumin Turkey and Tomato Snack Plate with Sweet Potato", "Protein/Meat", 206, 36.9, 24.7, 5.8, 10.4, 4.4, 398, 78, "Snack", 200, "Turkey|Tomato|Sweet Potato|Cumin", "None", "Mexican", "Non-Vegetarian"], ["Pico de Gallo Lentil and Zucchini Breakfast Bowl with Barley", "Grain", 340, 17.5, 40.8, 9.5, 10.0, 5.6, 620, 0, "Breakfast", 200, "Lentil|Zucchini|Barley|Pico de Gallo", "Gluten", "Mexican", "Vegetarian"], ["Chilli Lime Prawn with Spinach and Millet", "Protein/Meat", 429, 22.8, 51.5, 12.0, 4.0, 8.0, 192, 56, "Lunch", 100, "Prawn|Spinach|Millet|Chilli Lime", "None", "Mexican", "Non-Vegetarian"], ["Tomatillo Egg with Black Beans and Bean Rice", "Grain", 556, 20.4, 66.7, 15.6, 5.8, 5.0, 411, 0, "Dinner", 250, "Egg|Black Beans|Bean Rice|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Chickpea and Cabbage Snack Plate with Brown Rice", "Grain", 217, 17.1, 26.0, 6.1, 8.9, 8.2, 608, 0, "Snack", 0, "Chickpea|Cabbage|Brown Rice|Fajita", "None", "Mexican", "Vegetarian"], ["Salsa Verde Beef and Avocado Breakfast Bowl with Sweet Potato", "Protein/Meat", 368, 35.7, 44.2, 10.3, 7.4, 2.3, 288, 29, "Breakfast", 150, "Beef|Avocado|Sweet Potato|Salsa Verde", "None", "Mexican", "Non-Vegetarian"], ["Chipotle Mild Chicken with Bell Pepper and Corn", "Protein/Meat", 518, 38.5, 62.2, 14.5, 9.1, 3.7, 574, 71, "Lunch", 0, "Chicken|Bell Pepper|Corn|Chipotle Mild", "None", "Mexican", "Non-Vegetarian"], ["Lime Cilantro Black Beans with Corn and Millet", "Grain", 432, 13.2, 51.8, 12.1, 9.1, 3.4, 295, 0, "Dinner", 150, "Black Beans|Corn|Millet|Lime Cilantro", "None", "Mexican", "Vegetarian"], ["Cumin Tofu and Lettuce Snack Plate with Wholegrain Wrap", "Grain", 219, 23.1, 26.3, 6.1, 6.9, 5.0, 211, 0, "Snack", 200, "Tofu|Lettuce|Wholegrain Wrap|Cumin", "Gluten", "Mexican", "Vegetarian"], ["Pico de Gallo Fish and Zucchini Breakfast Bowl with Brown Rice", "Protein/Meat", 376, 34.2, 45.1, 10.5, 6.3, 9.2, 228, 0, "Breakfast", 150, "Fish|Zucchini|Brown Rice|Pico de Gallo", "None", "Mexican", "Non-Vegetarian"], ["Chilli Lime Turkey with Onion and Wholewheat Tortilla", "Protein/Meat", 439, 31.8, 52.7, 12.3, 10.4, 7.0, 461, 86, "Lunch", 250, "Turkey|Onion|Wholewheat Tortilla|Chilli Lime", "Gluten", "Mexican", "Non-Vegetarian"], ["Tomatillo Lentil with Cabbage and Quinoa", "Grain", 483, 16.8, 58.0, 13.5, 7.9, 7.4, 394, 0, "Dinner", 150, "Lentil|Cabbage|Quinoa|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Prawn and Avocado Snack Plate with Bean Rice", "Protein/Meat", 180, 23.7, 21.6, 5.0, 11.2, 5.7, 163, 21, "Snack", 250, "Prawn|Avocado|Bean Rice|Fajita", "None", "Mexican", "Non-Vegetarian"], ["Salsa Verde Egg and Tomato Breakfast Bowl with Wholegrain Wrap", "Grain", 275, 15.0, 33.0, 7.7, 7.2, 6.1, 431, 0, "Breakfast", 100, "Egg|Tomato|Wholegrain Wrap|Salsa Verde", "Gluten", "Mexican", "Vegetarian"], ["Chipotle Mild Chickpea with Corn and Corn Tortilla", "Grain", 499, 15.9, 59.9, 14.0, 5.5, 3.7, 412, 0, "Lunch", 250, "Chickpea|Corn|Corn Tortilla|Chipotle Mild", "None", "Mexican", "Vegetarian"], ["Lime Cilantro Beef with Lettuce and Wholewheat Tortilla", "Protein/Meat", 405, 26.5, 48.6, 11.3, 10.0, 5.6, 371, 80, "Dinner", 0, "Beef|Lettuce|Wholewheat Tortilla|Lime Cilantro", "Gluten", "Mexican", "Non-Vegetarian"], ["Cumin Chicken and Spinach Snack Plate with Sweet Potato", "Protein/Meat", 201, 37.1, 24.1, 5.6, 4.4, 9.5, 236, 0, "Snack", 200, "Chicken|Spinach|Sweet Potato|Cumin", "None", "Mexican", "Non-Vegetarian"], ["Pico de Gallo Black Beans and Corn Breakfast Bowl with Barley", "Grain", 334, 15.2, 40.1, 9.4, 12.8, 6.3, 569, 0, "Breakfast", 250, "Black Beans|Corn|Barley|Pico de Gallo", "Gluten", "Mexican", "Vegetarian"], ["Chilli Lime Tofu with Onion and Millet", "Grain", 487, 20.7, 58.4, 13.6, 6.1, 3.7, 177, 0, "Lunch", 200, "Tofu|Onion|Millet|Chilli Lime", "None", "Mexican", "Vegetarian"], ["Tomatillo Fish with Bell Pepper and Corn Tortilla", "Protein/Meat", 564, 34.5, 67.7, 15.8, 14.6, 4.1, 505, 33, "Dinner", 150, "Fish|Bell Pepper|Corn Tortilla|Tomatillo", "None", "Mexican", "Non-Vegetarian"], ["Fajita Turkey and Tomato Snack Plate with Quinoa", "Protein/Meat", 211, 37.7, 25.3, 5.9, 5.4, 6.8, 443, 8, "Snack", 0, "Turkey|Tomato|Quinoa|Fajita", "None", "Mexican", "Non-Vegetarian"], ["Salsa Verde Lentil and Corn Breakfast Bowl with Sweet Potato", "Grain", 289, 14.9, 34.7, 8.1, 10.9, 4.3, 641, 0, "Breakfast", 150, "Lentil|Corn|Sweet Potato|Salsa Verde", "None", "Mexican", "Vegetarian"], ["Chipotle Mild Prawn with Zucchini and Corn", "Protein/Meat", 530, 28.2, 63.6, 14.8, 11.9, 4.0, 218, 85, "Lunch", 200, "Prawn|Zucchini|Corn|Chipotle Mild", "None", "Mexican", "Non-Vegetarian"], ["Lime Cilantro Egg with Spinach and Millet", "Grain", 457, 16.8, 54.8, 12.8, 11.8, 2.3, 446, 0, "Dinner", 0, "Egg|Spinach|Millet|Lime Cilantro", "None", "Mexican", "Vegetarian"], ["Cumin Chickpea and Black Beans Snack Plate with Wholegrain Wrap", "Grain", 205, 16.2, 24.6, 5.7, 7.0, 9.3, 381, 0, "Snack", 200, "Chickpea|Black Beans|Wholegrain Wrap|Cumin", "Gluten", "Mexican", "Vegetarian"], ["Pico de Gallo Beef and Cabbage Breakfast Bowl with Brown Rice", "Protein/Meat", 349, 33.9, 41.9, 9.8, 10.0, 4.6, 314, 43, "Breakfast", 0, "Beef|Cabbage|Brown Rice|Pico de Gallo", "None", "Mexican", "Non-Vegetarian"], ["Chilli Lime Chicken with Avocado and Barley", "Protein/Meat", 475, 35.4, 57.0, 13.3, 12.7, 8.9, 623, 59, "Lunch", 150, "Chicken|Avocado|Barley|Chilli Lime", "Gluten", "Mexican", "Non-Vegetarian"], ["Tomatillo Black Beans with Bell Pepper and Corn", "Grain", 486, 14.9, 58.3, 13.6, 5.7, 3.6, 623, 0, "Dinner", 200, "Black Beans|Bell Pepper|Corn|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Tofu and Lettuce Snack Plate with Bean Rice", "Grain", 191, 20.1, 22.9, 5.3, 7.4, 2.6, 641, 0, "Snack", 150, "Tofu|Lettuce|Bean Rice|Fajita", "None", "Mexican", "Vegetarian"], ["Salsa Verde Fish and Zucchini Breakfast Bowl with Wholegrain Wrap", "Protein/Meat", 352, 32.0, 42.2, 9.9, 4.0, 4.3, 241, 71, "Breakfast", 250, "Fish|Zucchini|Wholegrain Wrap|Salsa Verde", "Gluten", "Mexican", "Non-Vegetarian"], ["Chipotle Mild Turkey with Spinach and Corn Tortilla", "Protein/Meat", 518, 37.5, 62.2, 14.5, 14.0, 2.5, 229, 13, "Lunch", 100, "Turkey|Spinach|Corn Tortilla|Chipotle Mild", "None", "Mexican", "Non-Vegetarian"], ["Lime Cilantro Lentil with Onion and Wholewheat Tortilla", "Grain", 549, 19.0, 65.9, 15.4, 4.6, 7.2, 479, 0, "Dinner", 0, "Lentil|Onion|Wholewheat Tortilla|Lime Cilantro", "Gluten", "Mexican", "Vegetarian"], ["Cumin Prawn and Cabbage Snack Plate with Sweet Potato", "Protein/Meat", 182, 24.0, 21.8, 5.1, 3.1, 2.0, 240, 64, "Snack", 250, "Prawn|Cabbage|Sweet Potato|Cumin", "None", "Mexican", "Non-Vegetarian"], ["Pico de Gallo Egg and Avocado Breakfast Bowl with Bean Rice", "Grain", 360, 19.7, 43.2, 10.1, 9.8, 8.0, 219, 0, "Breakfast", 250, "Egg|Avocado|Bean Rice|Pico de Gallo", "None", "Mexican", "Vegetarian"], ["Chilli Lime Chickpea with Tomato and Brown Rice", "Grain", 516, 16.5, 61.9, 14.4, 4.8, 5.2, 498, 0, "Lunch", 0, "Chickpea|Tomato|Brown Rice|Chilli Lime", "None", "Mexican", "Vegetarian"], ["Tomatillo Beef with Corn and Corn Tortilla", "Protein/Meat", 461, 30.1, 55.3, 12.9, 6.3, 5.2, 315, 65, "Dinner", 250, "Beef|Corn|Corn Tortilla|Tomatillo", "None", "Mexican", "Non-Vegetarian"], ["Fajita Chicken and Lettuce Snack Plate with Quinoa", "Protein/Meat", 197, 36.2, 23.6, 5.5, 12.0, 7.3, 613, 94, "Snack", 250, "Chicken|Lettuce|Quinoa|Fajita", "None", "Mexican", "Non-Vegetarian"], ["Salsa Verde Black Beans and Avocado Breakfast Bowl with Sweet Potato", "Grain", 280, 12.7, 33.6, 7.8, 4.9, 2.5, 646, 0, "Breakfast", 250, "Black Beans|Avocado|Sweet Potato|Salsa Verde", "None", "Mexican", "Vegetarian"], ["Chipotle Mild Tofu with Onion and Corn", "Grain", 509, 21.7, 61.1, 14.3, 12.1, 7.9, 490, 0, "Lunch", 150, "Tofu|Onion|Corn|Chipotle Mild", "None", "Mexican", "Vegetarian"], ["Lime Cilantro Fish with Cabbage and Millet", "Protein/Meat", 446, 27.3, 53.5, 12.5, 9.1, 3.9, 340, 80, "Dinner", 200, "Fish|Cabbage|Millet|Lime Cilantro", "None", "Mexican", "Non-Vegetarian"], ["Cumin Turkey and Bell Pepper Snack Plate with Wholewheat Tortilla", "Protein/Meat", 213, 38.2, 25.6, 6.0, 3.7, 4.3, 199, 77, "Snack", 0, "Turkey|Bell Pepper|Wholewheat Tortilla|Cumin", "Gluten", "Mexican", "Non-Vegetarian"], ["Pico de Gallo Lentil and Tomato Breakfast Bowl with Quinoa", "Grain", 311, 16.0, 37.3, 8.7, 6.6, 5.1, 156, 0, "Breakfast", 200, "Lentil|Tomato|Quinoa|Pico de Gallo", "None", "Mexican", "Vegetarian"], ["Chilli Lime Prawn with Corn and Barley", "Protein/Meat", 548, 29.2, 65.8, 15.3, 5.6, 9.9, 546, 97, "Lunch", 150, "Prawn|Corn|Barley|Chilli Lime", "Gluten", "Mexican", "Non-Vegetarian"], ["Tomatillo Egg with Zucchini and Corn", "Grain", 554, 20.3, 66.5, 15.5, 12.6, 5.6, 451, 0, "Dinner", 200, "Egg|Zucchini|Corn|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Chickpea and Spinach Snack Plate with Bean Rice", "Grain", 171, 13.5, 20.5, 4.8, 5.7, 3.3, 145, 0, "Snack", 200, "Chickpea|Spinach|Bean Rice|Fajita", "None", "Mexican", "Vegetarian"], ["Salsa Verde Beef and Black Beans Breakfast Bowl with Wholegrain Wrap", "Protein/Meat", 375, 36.3, 45.0, 10.5, 5.3, 5.1, 396, 93, "Breakfast", 250, "Beef|Black Beans|Wholegrain Wrap|Salsa Verde", "Gluten", "Mexican", "Non-Vegetarian"], ["Chipotle Mild Chicken with Avocado and Corn Tortilla", "Protein/Meat", 450, 33.5, 54.0, 12.6, 6.5, 6.4, 109, 92, "Lunch", 150, "Chicken|Avocado|Corn Tortilla|Chipotle Mild", "None", "Mexican", "Non-Vegetarian"], ["Lime Cilantro Black Beans with Bell Pepper and Barley", "Grain", 425, 13.0, 51.0, 11.9, 10.0, 7.7, 161, 0, "Dinner", 250, "Black Beans|Bell Pepper|Barley|Lime Cilantro", "Gluten", "Mexican", "Vegetarian"], ["Cumin Tofu and Tomato Snack Plate with Millet", "Grain", 183, 19.3, 22.0, 5.1, 10.5, 6.4, 380, 0, "Snack", 150, "Tofu|Tomato|Millet|Cumin", "None", "Mexican", "Vegetarian"], ["Pico de Gallo Fish and Lettuce Breakfast Bowl with Bean Rice", "Protein/Meat", 274, 24.9, 32.9, 7.7, 10.6, 6.1, 393, 62, "Breakfast", 250, "Fish|Lettuce|Bean Rice|Pico de Gallo", "None", "Mexican", "Non-Vegetarian"], ["Chilli Lime Turkey with Zucchini and Brown Rice", "Protein/Meat", 415, 30.0, 49.8, 11.6, 7.3, 6.3, 618, 81, "Lunch", 100, "Turkey|Zucchini|Brown Rice|Chilli Lime", "None", "Mexican", "Non-Vegetarian"], ["Tomatillo Lentil with Spinach and Corn Tortilla", "Grain", 449, 15.6, 53.9, 12.6, 9.2, 4.8, 612, 0, "Dinner", 200, "Lentil|Spinach|Corn Tortilla|Tomatillo", "None", "Mexican", "Vegetarian"], ["Fajita Prawn and Onion Snack Plate with Quinoa", "Protein/Meat", 213, 28.0, 25.6, 6.0, 10.7, 6.2, 634, 12, "Snack", 200, "Prawn|Onion|Quinoa|Fajita", "None", "Mexican", "Non-Vegetarian"], ["Salsa Verde Egg and Cabbage Breakfast Bowl with Sweet Potato", "Grain", 352, 19.2, 42.2, 9.9, 10.5, 9.0, 121, 0, "Breakfast", 150, "Egg|Cabbage|Sweet Potato|Salsa Verde", "None", "Mexican", "Vegetarian"], ["Chipotle Mild Chickpea with Avocado and Wholegrain Wrap", "Grain", 543, 17.3, 65.2, 15.2, 5.6, 6.1, 114, 0, "Lunch", 150, "Chickpea|Avocado|Wholegrain Wrap|Chipotle Mild", "Gluten", "Mexican", "Vegetarian"], ["Lime Cilantro Beef with Corn and Brown Rice", "Protein/Meat", 574, 37.5, 68.9, 16.1, 3.8, 9.9, 551, 11, "Dinner", 0, "Beef|Corn|Brown Rice|Lime Cilantro", "None", "Mexican", "Non-Vegetarian"], ["Kunyit Chicken and Kangkung Breakfast Bowl with Brown Rice", "Protein/Meat", 278, 29.4, 33.4, 7.8, 6.8, 5.5, 146, 41, "Breakfast", 100, "Chicken|Kangkung|Brown Rice|Kunyit", "None", "Malaysian", "Non-Vegetarian"], ["Asam Fish with Bok Choy and Steamed Rice", "Protein/Meat", 529, 33.8, 63.5, 14.8, 13.7, 7.9, 287, 17, "Lunch", 100, "Fish|Bok Choy|Steamed Rice|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Tofu with Long Beans and Rice Vermicelli", "Grain", 565, 23.1, 67.8, 15.8, 3.7, 9.2, 202, 0, "Dinner", 250, "Tofu|Long Beans|Rice Vermicelli|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Tempeh and Carrot Snack Plate with Sweet Potato", "Grain", 161, 17.8, 19.3, 4.5, 4.1, 4.4, 645, 0, "Snack", 0, "Tempeh|Carrot|Sweet Potato|Bakar", "None", "Malaysian", "Vegetarian"], ["Goreng Light Prawn and Spinach Breakfast Bowl with Quinoa", "Protein/Meat", 386, 29.3, 46.3, 10.8, 7.2, 7.9, 562, 61, "Breakfast", 200, "Prawn|Spinach|Quinoa|Goreng Light", "None", "Malaysian", "Non-Vegetarian"], ["Halia Beef with Okra and Wholemeal Roti", "Protein/Meat", 474, 32.3, 56.9, 13.3, 4.1, 3.9, 421, 88, "Lunch", 0, "Beef|Okra|Wholemeal Roti|Halia", "Gluten", "Malaysian", "Non-Vegetarian"], ["Sambal Mild Egg with Pumpkin and Vegetable Rice", "Grain", 541, 19.9, 64.9, 15.1, 5.3, 3.9, 616, 0, "Dinner", 250, "Egg|Pumpkin|Vegetable Rice|Sambal Mild", "None", "Malaysian", "Vegetarian"], ["Serai Lentil and Mixed Vegetables Snack Plate with Rice Vermicelli", "Grain", 183, 16.3, 22.0, 5.1, 12.0, 2.7, 568, 0, "Snack", 0, "Lentil|Mixed Vegetables|Rice Vermicelli|Serai", "None", "Malaysian", "Vegetarian"], ["Kunyit Chickpea and Kangkung Breakfast Bowl with Barley", "Grain", 278, 12.6, 33.4, 7.8, 3.9, 5.6, 168, 0, "Breakfast", 200, "Chickpea|Kangkung|Barley|Kunyit", "Gluten", "Malaysian", "Vegetarian"], ["Asam Mackerel with Cabbage and Quinoa", "Protein/Meat", 474, 28.2, 56.9, 13.3, 6.4, 2.8, 401, 4, "Lunch", 0, "Mackerel|Cabbage|Quinoa|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Chicken with Carrot and Corn", "Protein/Meat", 475, 33.9, 57.0, 13.3, 3.4, 3.2, 445, 90, "Dinner", 0, "Chicken|Carrot|Corn|Lemak Light", "None", "Malaysian", "Non-Vegetarian"], ["Bakar Fish and Spinach Snack Plate with Vegetable Rice", "Protein/Meat", 196, 31.0, 23.5, 5.5, 5.9, 5.1, 627, 14, "Snack", 200, "Fish|Spinach|Vegetable Rice|Bakar", "None", "Malaysian", "Non-Vegetarian"], ["Goreng Light Tofu and Cucumber Breakfast Bowl with Steamed Rice", "Grain", 347, 21.0, 41.6, 9.7, 11.9, 7.2, 569, 0, "Breakfast", 100, "Tofu|Cucumber|Steamed Rice|Goreng Light", "None", "Malaysian", "Vegetarian"], ["Halia Tempeh with Pumpkin and Wholemeal Noodles", "Grain", 471, 21.0, 56.5, 13.2, 7.6, 6.4, 473, 0, "Lunch", 250, "Tempeh|Pumpkin|Wholemeal Noodles|Halia", "Gluten", "Malaysian", "Vegetarian"], ["Sambal Mild Prawn with Mixed Vegetables and Wholemeal Roti", "Protein/Meat", 564, 28.8, 67.7, 15.8, 4.4, 9.4, 239, 62, "Dinner", 100, "Prawn|Mixed Vegetables|Wholemeal Roti|Sambal Mild", "Gluten", "Malaysian", "Non-Vegetarian"], ["Serai Beef and Bok Choy Snack Plate with Corn", "Protein/Meat", 214, 36.0, 25.7, 6.0, 5.7, 7.4, 422, 24, "Snack", 200, "Beef|Bok Choy|Corn|Serai", "None", "Malaysian", "Non-Vegetarian"], ["Kunyit Egg and Long Beans Breakfast Bowl with Brown Rice", "Grain", 274, 15.0, 32.9, 7.7, 8.9, 6.3, 462, 0, "Breakfast", 250, "Egg|Long Beans|Brown Rice|Kunyit", "None", "Malaysian", "Vegetarian"], ["Asam Lentil with Cabbage and Steamed Rice", "Grain", 411, 14.9, 49.3, 11.5, 8.6, 7.0, 493, 0, "Lunch", 150, "Lentil|Cabbage|Steamed Rice|Asam", "Peanut", "Malaysian", "Vegetarian"], ["Lemak Light Chickpea with Okra and Rice Vermicelli", "Grain", 445, 13.6, 53.4, 12.5, 3.2, 8.0, 520, 0, "Dinner", 0, "Chickpea|Okra|Rice Vermicelli|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Mackerel and Cucumber Snack Plate with Sweet Potato", "Protein/Meat", 201, 29.6, 24.1, 5.6, 5.5, 9.0, 118, 11, "Snack", 250, "Mackerel|Cucumber|Sweet Potato|Bakar", "None", "Malaysian", "Non-Vegetarian"], ["Goreng Light Chicken and Pumpkin Breakfast Bowl with Quinoa", "Protein/Meat", 299, 31.7, 35.9, 8.4, 8.9, 3.7, 561, 81, "Breakfast", 0, "Chicken|Pumpkin|Quinoa|Goreng Light", "None", "Malaysian", "Non-Vegetarian"], ["Halia Fish with Kangkung and Brown Rice", "Protein/Meat", 509, 32.5, 61.1, 14.3, 11.9, 9.3, 506, 24, "Lunch", 200, "Fish|Kangkung|Brown Rice|Halia", "None", "Malaysian", "Non-Vegetarian"], ["Sambal Mild Tofu with Bok Choy and Wholemeal Noodles", "Grain", 452, 18.5, 54.2, 12.7, 11.5, 5.5, 230, 0, "Dinner", 250, "Tofu|Bok Choy|Wholemeal Noodles|Sambal Mild", "Gluten", "Malaysian", "Vegetarian"], ["Serai Tempeh and Long Beans Snack Plate with Rice Vermicelli", "Grain", 218, 24.1, 26.2, 6.1, 7.5, 4.1, 452, 0, "Snack", 250, "Tempeh|Long Beans|Rice Vermicelli|Serai", "None", "Malaysian", "Vegetarian"], ["Kunyit Prawn and Carrot Breakfast Bowl with Barley", "Protein/Meat", 292, 22.2, 35.0, 8.2, 10.7, 4.2, 141, 21, "Breakfast", 200, "Prawn|Carrot|Barley|Kunyit", "Gluten", "Malaysian", "Non-Vegetarian"], ["Asam Beef with Spinach and Quinoa", "Protein/Meat", 481, 32.8, 57.7, 13.5, 13.3, 3.3, 647, 35, "Lunch", 200, "Beef|Spinach|Quinoa|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Egg with Okra and Corn", "Grain", 572, 21.0, 68.6, 16.0, 14.5, 5.8, 394, 0, "Dinner", 250, "Egg|Okra|Corn|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Lentil and Mixed Vegetables Snack Plate with Vegetable Rice", "Grain", 190, 17.0, 22.8, 5.3, 12.9, 6.1, 477, 0, "Snack", 150, "Lentil|Mixed Vegetables|Vegetable Rice|Bakar", "None", "Malaysian", "Vegetarian"], ["Goreng Light Chickpea and Kangkung Breakfast Bowl with Sweet Potato", "Grain", 271, 12.3, 32.5, 7.6, 5.9, 2.1, 257, 0, "Breakfast", 100, "Chickpea|Kangkung|Sweet Potato|Goreng Light", "None", "Malaysian", "Vegetarian"], ["Halia Mackerel with Bok Choy and Barley", "Protein/Meat", 418, 24.9, 50.2, 11.7, 3.8, 7.8, 562, 0, "Lunch", 200, "Mackerel|Bok Choy|Barley|Halia", "Gluten", "Malaysian", "Non-Vegetarian"], ["Sambal Mild Chicken with Cabbage and Wholemeal Roti", "Protein/Meat", 500, 35.7, 60.0, 14.0, 11.2, 6.8, 561, 68, "Dinner", 200, "Chicken|Cabbage|Wholemeal Roti|Sambal Mild", "Gluten", "Malaysian", "Non-Vegetarian"], ["Serai Fish and Carrot Snack Plate with Corn", "Protein/Meat", 199, 31.4, 23.9, 5.6, 9.4, 3.4, 187, 16, "Snack", 250, "Fish|Carrot|Corn|Serai", "None", "Malaysian", "Non-Vegetarian"], ["Kunyit Tofu and Spinach Breakfast Bowl with Brown Rice", "Grain", 306, 18.6, 36.7, 8.6, 9.7, 7.3, 618, 0, "Breakfast", 150, "Tofu|Spinach|Brown Rice|Kunyit", "None", "Malaysian", "Vegetarian"], ["Asam Tempeh with Cucumber and Steamed Rice", "Grain", 385, 17.2, 46.2, 10.8, 8.0, 3.8, 469, 0, "Lunch", 250, "Tempeh|Cucumber|Steamed Rice|Asam", "None", "Malaysian", "Vegetarian"], ["Lemak Light Prawn with Pumpkin and Rice Vermicelli", "Protein/Meat", 418, 21.3, 50.2, 11.7, 9.0, 5.4, 629, 82, "Dinner", 250, "Prawn|Pumpkin|Rice Vermicelli|Lemak Light", "None", "Malaysian", "Non-Vegetarian"], ["Bakar Beef and Mixed Vegetables Snack Plate with Wholemeal Roti", "Protein/Meat", 177, 29.8, 21.2, 5.0, 3.1, 4.8, 428, 55, "Snack", 200, "Beef|Mixed Vegetables|Wholemeal Roti|Bakar", "Gluten", "Malaysian", "Non-Vegetarian"], ["Goreng Light Egg and Long Beans Breakfast Bowl with Vegetable Rice", "Grain", 293, 16.0, 35.2, 8.2, 2.7, 2.9, 525, 0, "Breakfast", 0, "Egg|Long Beans|Vegetable Rice|Goreng Light", "None", "Malaysian", "Vegetarian"], ["Halia Lentil with Cabbage and Brown Rice", "Grain", 419, 15.2, 50.3, 11.7, 11.3, 4.9, 590, 0, "Lunch", 250, "Lentil|Cabbage|Brown Rice|Halia", "None", "Malaysian", "Vegetarian"], ["Sambal Mild Chickpea with Carrot and Wholemeal Noodles", "Grain", 546, 16.7, 65.5, 15.3, 11.5, 9.4, 553, 0, "Dinner", 0, "Chickpea|Carrot|Wholemeal Noodles|Sambal Mild", "Gluten", "Malaysian", "Vegetarian"], ["Serai Mackerel and Okra Snack Plate with Rice Vermicelli", "Protein/Meat", 209, 30.9, 25.1, 5.9, 7.9, 7.1, 428, 54, "Snack", 150, "Mackerel|Okra|Rice Vermicelli|Serai", "None", "Malaysian", "Non-Vegetarian"], ["Kunyit Chicken and Cucumber Breakfast Bowl with Barley", "Protein/Meat", 384, 40.8, 46.1, 10.8, 4.7, 7.5, 427, 31, "Breakfast", 0, "Chicken|Cucumber|Barley|Kunyit", "Gluten", "Malaysian", "Non-Vegetarian"], ["Asam Fish with Pumpkin and Quinoa", "Protein/Meat", 482, 30.8, 57.8, 13.5, 12.8, 5.7, 511, 96, "Lunch", 200, "Fish|Pumpkin|Quinoa|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Tofu with Kangkung and Steamed Rice", "Grain", 562, 22.9, 67.4, 15.7, 13.6, 8.5, 581, 0, "Dinner", 100, "Tofu|Kangkung|Steamed Rice|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Tempeh and Bok Choy Snack Plate with Wholemeal Noodles", "Grain", 178, 19.6, 21.4, 5.0, 5.3, 7.2, 338, 0, "Snack", 150, "Tempeh|Bok Choy|Wholemeal Noodles|Bakar", "Gluten", "Malaysian", "Vegetarian"], ["Goreng Light Prawn and Long Beans Breakfast Bowl with Sweet Potato", "Protein/Meat", 347, 26.3, 41.6, 9.7, 12.2, 7.3, 644, 1, "Breakfast", 150, "Prawn|Long Beans|Sweet Potato|Goreng Light", "None", "Malaysian", "Non-Vegetarian"], ["Halia Beef with Spinach and Barley", "Protein/Meat", 402, 27.4, 48.2, 11.3, 4.0, 2.9, 392, 94, "Lunch", 150, "Beef|Spinach|Barley|Halia", "Gluten", "Malaysian", "Non-Vegetarian"], ["Sambal Mild Egg with Okra and Wholemeal Roti", "Grain", 461, 16.9, 55.3, 12.9, 7.1, 5.4, 130, 0, "Dinner", 0, "Egg|Okra|Wholemeal Roti|Sambal Mild", "Gluten", "Malaysian", "Vegetarian"], ["Serai Lentil and Cucumber Snack Plate with Corn", "Grain", 198, 17.7, 23.8, 5.5, 4.3, 5.4, 636, 0, "Snack", 0, "Lentil|Cucumber|Corn|Serai", "Peanut", "Malaysian", "Vegetarian"], ["Kunyit Chickpea and Mixed Vegetables Breakfast Bowl with Brown Rice", "Grain", 328, 14.9, 39.4, 9.2, 11.2, 6.8, 584, 0, "Breakfast", 150, "Chickpea|Mixed Vegetables|Brown Rice|Kunyit", "None", "Malaysian", "Vegetarian"], ["Asam Mackerel with Kangkung and Sweet Potato", "Protein/Meat", 443, 26.4, 53.2, 12.4, 6.8, 7.2, 544, 28, "Lunch", 250, "Mackerel|Kangkung|Sweet Potato|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Chicken with Bok Choy and Quinoa", "Protein/Meat", 550, 39.3, 66.0, 15.4, 6.9, 5.5, 538, 9, "Dinner", 250, "Chicken|Bok Choy|Quinoa|Lemak Light", "None", "Malaysian", "Non-Vegetarian"], ["Bakar Fish and Cabbage Snack Plate with Wholemeal Roti", "Protein/Meat", 190, 29.9, 22.8, 5.3, 7.2, 8.6, 310, 71, "Snack", 0, "Fish|Cabbage|Wholemeal Roti|Bakar", "Gluten", "Malaysian", "Non-Vegetarian"], ["Goreng Light Tofu and Carrot Breakfast Bowl with Vegetable Rice", "Grain", 337, 20.4, 40.4, 9.4, 6.1, 8.8, 528, 0, "Breakfast", 100, "Tofu|Carrot|Vegetable Rice|Goreng Light", "None", "Malaysian", "Vegetarian"], ["Halia Tempeh with Spinach and Brown Rice", "Grain", 476, 21.3, 57.1, 13.3, 4.2, 8.2, 297, 0, "Lunch", 150, "Tempeh|Spinach|Brown Rice|Halia", "None", "Malaysian", "Vegetarian"], ["Sambal Mild Prawn with Pumpkin and Wholemeal Noodles", "Protein/Meat", 525, 26.8, 63.0, 14.7, 3.6, 8.9, 221, 32, "Dinner", 100, "Prawn|Pumpkin|Wholemeal Noodles|Sambal Mild", "Gluten", "Malaysian", "Non-Vegetarian"], ["Serai Beef and Mixed Vegetables Snack Plate with Rice Vermicelli", "Protein/Meat", 208, 35.1, 25.0, 5.8, 9.2, 4.6, 311, 14, "Snack", 150, "Beef|Mixed Vegetables|Rice Vermicelli|Serai", "None", "Malaysian", "Non-Vegetarian"], ["Kunyit Egg and Kangkung Breakfast Bowl with Corn", "Grain", 388, 21.2, 46.6, 10.9, 8.8, 5.9, 355, 0, "Breakfast", 100, "Egg|Kangkung|Corn|Kunyit", "None", "Malaysian", "Vegetarian"], ["Asam Lentil with Long Beans and Vegetable Rice", "Grain", 433, 15.7, 52.0, 12.1, 10.6, 6.5, 519, 0, "Lunch", 100, "Lentil|Long Beans|Vegetable Rice|Asam", "None", "Malaysian", "Vegetarian"], ["Lemak Light Chickpea with Cabbage and Steamed Rice", "Grain", 480, 14.7, 57.6, 13.4, 11.5, 3.4, 507, 0, "Dinner", 100, "Chickpea|Cabbage|Steamed Rice|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Mackerel and Carrot Snack Plate with Wholemeal Noodles", "Protein/Meat", 204, 30.0, 24.5, 5.7, 10.0, 8.2, 373, 62, "Snack", 200, "Mackerel|Carrot|Wholemeal Noodles|Bakar", "Gluten", "Malaysian", "Non-Vegetarian"], ["Goreng Light Chicken and Okra Breakfast Bowl with Sweet Potato", "Protein/Meat", 296, 31.4, 35.5, 8.3, 10.8, 5.0, 517, 39, "Breakfast", 200, "Chicken|Okra|Sweet Potato|Goreng Light", "None", "Malaysian", "Non-Vegetarian"], ["Halia Fish with Cucumber and Barley", "Protein/Meat", 515, 32.9, 61.8, 14.4, 5.1, 7.9, 358, 5, "Lunch", 250, "Fish|Cucumber|Barley|Halia", "Gluten", "Malaysian", "Non-Vegetarian"], ["Sambal Mild Tofu with Pumpkin and Wholemeal Roti", "Grain", 429, 17.5, 51.5, 12.0, 4.2, 2.8, 417, 0, "Dinner", 200, "Tofu|Pumpkin|Wholemeal Roti|Sambal Mild", "Gluten", "Malaysian", "Vegetarian"], ["Serai Tempeh and Bok Choy Snack Plate with Steamed Rice", "Grain", 216, 23.9, 25.9, 6.0, 12.2, 8.7, 206, 0, "Snack", 100, "Tempeh|Bok Choy|Steamed Rice|Serai", "None", "Malaysian", "Vegetarian"], ["Kunyit Prawn and Long Beans Breakfast Bowl with Rice Vermicelli", "Protein/Meat", 373, 28.2, 44.8, 10.4, 7.9, 5.3, 291, 23, "Breakfast", 0, "Prawn|Long Beans|Rice Vermicelli|Kunyit", "None", "Malaysian", "Non-Vegetarian"], ["Asam Beef with Cabbage and Sweet Potato", "Protein/Meat", 545, 37.1, 65.4, 15.3, 9.8, 9.1, 636, 85, "Lunch", 0, "Beef|Cabbage|Sweet Potato|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Egg with Spinach and Quinoa", "Grain", 574, 21.1, 68.9, 16.1, 6.0, 8.7, 135, 0, "Dinner", 0, "Egg|Spinach|Quinoa|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Lentil and Okra Snack Plate with Wholemeal Roti", "Grain", 183, 16.4, 22.0, 5.1, 11.9, 7.8, 537, 0, "Snack", 100, "Lentil|Okra|Wholemeal Roti|Bakar", "Gluten", "Malaysian", "Vegetarian"], ["Goreng Light Chickpea and Cucumber Breakfast Bowl with Vegetable Rice", "Grain", 342, 15.5, 41.0, 9.6, 6.3, 7.3, 321, 0, "Breakfast", 0, "Chickpea|Cucumber|Vegetable Rice|Goreng Light", "None", "Malaysian", "Vegetarian"], ["Halia Mackerel with Mixed Vegetables and Brown Rice", "Protein/Meat", 445, 26.5, 53.4, 12.5, 3.2, 6.1, 222, 65, "Lunch", 200, "Mackerel|Mixed Vegetables|Brown Rice|Halia", "None", "Malaysian", "Non-Vegetarian"], ["Sambal Mild Chicken with Kangkung and Barley", "Protein/Meat", 493, 35.2, 59.2, 13.8, 6.6, 3.3, 258, 60, "Dinner", 100, "Chicken|Kangkung|Barley|Sambal Mild", "Gluten", "Malaysian", "Non-Vegetarian"], ["Serai Fish and Bok Choy Snack Plate with Quinoa", "Protein/Meat", 202, 31.9, 24.2, 5.7, 11.7, 7.8, 123, 85, "Snack", 200, "Fish|Bok Choy|Quinoa|Serai", "None", "Malaysian", "Non-Vegetarian"], ["Kunyit Tofu and Carrot Breakfast Bowl with Corn", "Grain", 329, 20.0, 39.5, 9.2, 10.1, 5.2, 213, 0, "Breakfast", 200, "Tofu|Carrot|Corn|Kunyit", "None", "Malaysian", "Vegetarian"], ["Asam Tempeh with Spinach and Vegetable Rice", "Grain", 390, 17.4, 46.8, 10.9, 6.9, 6.4, 346, 0, "Lunch", 0, "Tempeh|Spinach|Vegetable Rice|Asam", "None", "Malaysian", "Vegetarian"], ["Lemak Light Prawn with Okra and Steamed Rice", "Protein/Meat", 556, 28.4, 66.7, 15.6, 4.8, 3.5, 241, 94, "Dinner", 200, "Prawn|Okra|Steamed Rice|Lemak Light", "None", "Malaysian", "Non-Vegetarian"], ["Bakar Beef and Pumpkin Snack Plate with Wholemeal Noodles", "Protein/Meat", 190, 32.1, 22.8, 5.3, 8.4, 4.7, 160, 59, "Snack", 100, "Beef|Pumpkin|Wholemeal Noodles|Bakar", "Gluten", "Malaysian", "Non-Vegetarian"], ["Goreng Light Egg and Mixed Vegetables Breakfast Bowl with Sweet Potato", "Grain", 343, 18.7, 41.2, 9.6, 4.6, 3.6, 245, 0, "Breakfast", 250, "Egg|Mixed Vegetables|Sweet Potato|Goreng Light", "None", "Malaysian", "Vegetarian"], ["Halia Lentil with Kangkung and Corn", "Grain", 528, 19.1, 63.4, 14.8, 8.8, 8.0, 267, 0, "Lunch", 200, "Lentil|Kangkung|Corn|Halia", "Peanut", "Malaysian", "Vegetarian"], ["Sambal Mild Chickpea with Long Beans and Brown Rice", "Grain", 541, 16.5, 64.9, 15.1, 11.6, 8.1, 135, 0, "Dinner", 100, "Chickpea|Long Beans|Brown Rice|Sambal Mild", "None", "Malaysian", "Vegetarian"], ["Serai Mackerel and Cabbage Snack Plate with Steamed Rice", "Protein/Meat", 179, 26.3, 21.5, 5.0, 7.2, 5.1, 496, 75, "Snack", 200, "Mackerel|Cabbage|Steamed Rice|Serai", "None", "Malaysian", "Non-Vegetarian"], ["Kunyit Chicken and Carrot Breakfast Bowl with Rice Vermicelli", "Protein/Meat", 332, 35.2, 39.8, 9.3, 4.6, 4.5, 121, 69, "Breakfast", 200, "Chicken|Carrot|Rice Vermicelli|Kunyit", "None", "Malaysian", "Non-Vegetarian"], ["Asam Fish with Cucumber and Sweet Potato", "Protein/Meat", 394, 25.2, 47.3, 11.0, 6.5, 4.9, 219, 81, "Lunch", 150, "Fish|Cucumber|Sweet Potato|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Tofu with Pumpkin and Quinoa", "Grain", 559, 22.8, 67.1, 15.7, 10.9, 5.9, 366, 0, "Dinner", 0, "Tofu|Pumpkin|Quinoa|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Tempeh and Mixed Vegetables Snack Plate with Wholemeal Roti", "Grain", 162, 17.9, 19.4, 4.5, 8.8, 6.8, 203, 0, "Snack", 150, "Tempeh|Mixed Vegetables|Wholemeal Roti|Bakar", "Gluten", "Malaysian", "Vegetarian"], ["Goreng Light Prawn and Bok Choy Breakfast Bowl with Wholemeal Noodles", "Protein/Meat", 369, 27.9, 44.3, 10.3, 3.9, 8.7, 138, 15, "Breakfast", 100, "Prawn|Bok Choy|Wholemeal Noodles|Goreng Light", "Gluten", "Malaysian", "Non-Vegetarian"], ["Halia Beef with Long Beans and Rice Vermicelli", "Protein/Meat", 509, 34.7, 61.1, 14.3, 5.2, 8.7, 160, 49, "Lunch", 200, "Beef|Long Beans|Rice Vermicelli|Halia", "None", "Malaysian", "Non-Vegetarian"], ["Sambal Mild Egg with Cabbage and Barley", "Grain", 531, 19.5, 63.7, 14.9, 4.6, 9.1, 270, 0, "Dinner", 100, "Egg|Cabbage|Barley|Sambal Mild", "Gluten", "Malaysian", "Vegetarian"], ["Serai Lentil and Spinach Snack Plate with Quinoa", "Grain", 180, 16.1, 21.6, 5.0, 7.2, 2.3, 609, 0, "Snack", 200, "Lentil|Spinach|Quinoa|Serai", "None", "Malaysian", "Vegetarian"], ["Kunyit Chickpea and Okra Breakfast Bowl with Corn", "Grain", 309, 14.0, 37.1, 8.7, 10.1, 5.1, 305, 0, "Breakfast", 100, "Chickpea|Okra|Corn|Kunyit", "None", "Malaysian", "Vegetarian"], ["Asam Mackerel with Cucumber and Vegetable Rice", "Protein/Meat", 514, 30.6, 61.7, 14.4, 13.8, 9.6, 522, 50, "Lunch", 200, "Mackerel|Cucumber|Vegetable Rice|Asam", "None", "Malaysian", "Non-Vegetarian"], ["Lemak Light Chicken with Kangkung and Steamed Rice", "Protein/Meat", 469, 33.5, 56.3, 13.1, 6.8, 5.1, 125, 25, "Dinner", 100, "Chicken|Kangkung|Steamed Rice|Lemak Light", "None", "Malaysian", "Non-Vegetarian"], ["Bakar Fish and Bok Choy Snack Plate with Barley", "Protein/Meat", 183, 28.9, 22.0, 5.1, 7.9, 7.1, 453, 94, "Snack", 150, "Fish|Bok Choy|Barley|Bakar", "Gluten", "Malaysian", "Non-Vegetarian"], ["Goreng Light Tofu and Long Beans Breakfast Bowl with Wholemeal Roti", "Grain", 278, 16.9, 33.4, 7.8, 7.6, 4.6, 534, 0, "Breakfast", 200, "Tofu|Long Beans|Wholemeal Roti|Goreng Light", "Gluten", "Malaysian", "Vegetarian"], ["Halia Tempeh with Carrot and Corn", "Grain", 501, 22.4, 60.1, 14.0, 12.3, 8.1, 289, 0, "Lunch", 250, "Tempeh|Carrot|Corn|Halia", "None", "Malaysian", "Vegetarian"], ["Sambal Mild Prawn with Spinach and Brown Rice", "Protein/Meat", 527, 26.9, 63.2, 14.8, 4.3, 4.1, 435, 91, "Dinner", 200, "Prawn|Spinach|Brown Rice|Sambal Mild", "None", "Malaysian", "Non-Vegetarian"], ["Serai Beef and Okra Snack Plate with Steamed Rice", "Protein/Meat", 191, 32.2, 22.9, 5.3, 12.6, 4.2, 183, 60, "Snack", 200, "Beef|Okra|Steamed Rice|Serai", "None", "Malaysian", "Non-Vegetarian"], ["Kunyit Egg and Pumpkin Breakfast Bowl with Rice Vermicelli", "Grain", 312, 17.0, 37.4, 8.7, 12.0, 6.3, 192, 0, "Breakfast", 150, "Egg|Pumpkin|Rice Vermicelli|Kunyit", "None", "Malaysian", "Vegetarian"], ["Asam Lentil with Mixed Vegetables and Sweet Potato", "Grain", 444, 16.1, 53.3, 12.4, 9.7, 4.6, 167, 0, "Lunch", 150, "Lentil|Mixed Vegetables|Sweet Potato|Asam", "None", "Malaysian", "Vegetarian"], ["Lemak Light Chickpea with Kangkung and Vegetable Rice", "Grain", 408, 12.5, 49.0, 11.4, 3.2, 3.1, 527, 0, "Dinner", 200, "Chickpea|Kangkung|Vegetable Rice|Lemak Light", "None", "Malaysian", "Vegetarian"], ["Bakar Mackerel and Cabbage Snack Plate with Brown Rice", "Protein/Meat", 220, 32.4, 26.4, 6.2, 10.4, 8.0, 201, 63, "Snack", 200, "Mackerel|Cabbage|Brown Rice|Bakar", "None", "Malaysian", "Non-Vegetarian"]].map((a, i) => { const o = { id: 'F' + String(i + 1).padStart(3, '0') }; FK.forEach((k, j) => o[k] = a[j]); o.tags = o.all === 'None' ? [] : o.all.split('|'); return o });
+        const CFG = { act: { Sedentary: 1.2, Moderate: 1.55, Active: 1.725 }, share: .35, sug: 10, sod: 600 };
+        const $ = s => document.querySelector(s), app = $('#app'), n1 = (x, d = 1) => (+x).toFixed(d).replace(/\.0+$/, '');
+        let D = {}, E = {}, U = null, R = null, step = 0, sel = null, busy = false, expert = localStorage.getItem('nw_expert') === '1', srch = '';
+        const STEPS = [
+            { t: 'Personal information', f: [['age', 'Age (years)', 'n', 18, 75], ['gender', 'Gender', 's', ['Male', 'Female']], ['weight', 'Weight (kg)', 'n', 30, 300], ['height', 'Height (cm)', 'n', 100, 230]] },
+            { t: 'Health information', f: [['disease', 'Disease type', 's', ['None', 'Diabetes', 'Hypertension', 'Obesity']], ['severity', 'Severity', 's', ['None', 'Mild', 'Moderate', 'Severe']]] },
+            { t: 'Lifestyle', f: [['activity', 'Physical activity level', 's', ['Sedentary', 'Moderate', 'Active']], ['diet', 'Dietary preference', 's', ['Vegetarian', 'Non-Vegetarian']]] },
+            { t: 'Dietary restrictions and allergies', f: [['res', 'Dietary restriction', 's', ['None', 'Low_Sugar', 'Low_Sodium']], ['alg', 'Allergy', 's', ['None', 'Dairy', 'Gluten', 'Peanut']]] },
+            { t: 'Food preferences', f: [['cui', 'Preferred cuisine', 's', ['Malaysian', 'Chinese', 'Indian', 'Italian', 'Mexican']], ['meal', 'Meal type', 's', ['Breakfast', 'Lunch', 'Dinner', 'Snack']]] }];
+        const SAMPLES = {
+            'Diabetes, peanut allergy': { age: 45, gender: 'Female', weight: 72, height: 160, disease: 'Diabetes', severity: 'Moderate', activity: 'Sedentary', diet: 'Non-Vegetarian', res: 'Low_Sugar', alg: 'Peanut', cui: 'Malaysian', meal: 'Lunch' },
+            'Obesity, vegetarian': { age: 34, gender: 'Male', weight: 104, height: 172, disease: 'Obesity', severity: 'Severe', activity: 'Moderate', diet: 'Vegetarian', res: 'None', alg: 'Dairy', cui: 'Indian', meal: 'Dinner' },
+            'Hypertension, gluten allergy': { age: 58, gender: 'Male', weight: 80, height: 175, disease: 'Hypertension', severity: 'Mild', activity: 'Active', diet: 'Vegetarian', res: 'Low_Sodium', alg: 'Gluten', cui: 'Italian', meal: 'Snack' }
+        };
+        /* ---------- knowledge base rules ---------- */
+        const KB_RULES = [
+            { id: 'R01', cat: 'BMI Classification', cond: 'BMI < 18.5', action: 'Classify as Underweight. Provide balanced-diet guidance.' },
+            { id: 'R02', cat: 'BMI Classification', cond: 'BMI 18.5 – 22.9', action: 'Classify as Normal. Maintain healthy eating and physical activity.' },
+            { id: 'R03', cat: 'BMI Classification', cond: 'BMI 23.0 – 27.4', action: 'Classify as Pre-obese / Overweight. Recommend healthy portions and physical activity.' },
+            { id: 'R04', cat: 'BMI Classification', cond: 'BMI 27.5 – 32.4', action: 'Classify as Obese Class I. Prioritise individualised healthy eating and weight management.' },
+            { id: 'R05', cat: 'BMI Classification', cond: 'BMI 32.5 – 37.4', action: 'Classify as Obese Class II. Recommend professional support.' },
+            { id: 'R06', cat: 'BMI Classification', cond: 'BMI ≥ 37.5', action: 'Classify as Obese Class III. Recommend professional healthcare and nutrition assessment.' },
+            { id: 'R07', cat: 'Health Condition', cond: 'Disease_Type = Diabetes', action: 'Prioritise appropriate carbohydrate portions, fibre-rich sources and limited added sugar.' },
+            { id: 'R08', cat: 'Health Condition', cond: 'Disease_Type = Hypertension', action: 'Prioritise lower-sodium foods; limit salt, salty sauces and high-sodium processed foods.' },
+            { id: 'R09', cat: 'Health Condition', cond: 'Disease_Type = Obesity', action: 'Prioritise balanced meals with vegetables, fruit, whole grains and fibre-rich foods; consider portion size.' },
+            { id: 'R10', cat: 'Health Condition', cond: 'Disease_Type = None', action: 'Recommend balanced eating with a variety of food groups.' },
+            { id: 'R11', cat: 'Health Condition', cond: 'Severity = Severe', action: 'Consult a qualified healthcare professional or dietitian before personalised dietary changes.' },
+            { id: 'R12', cat: 'Calorie Estimation', cond: 'Activity = Sedentary', action: 'Apply activity factor 1.2 to BMR for daily energy estimation.' },
+            { id: 'R13', cat: 'Calorie Estimation', cond: 'Activity = Moderate', action: 'Apply activity factor 1.55 to BMR for daily energy estimation.' },
+            { id: 'R14', cat: 'Calorie Estimation', cond: 'Activity = Active', action: 'Apply activity factor 1.725 to BMR for daily energy estimation.' },
+            { id: 'R15', cat: 'Dietary Restriction', cond: 'Dietary_Restrictions = Low_Sugar AND Food Sugars > 10 g', action: 'Reject food (hard-exclude policy).' },
+            { id: 'R16', cat: 'Dietary Restriction', cond: 'Dietary_Restrictions = Low_Sodium AND Food Sodium > 600 mg', action: 'Reject food (hard-exclude policy).' },
+            { id: 'R17', cat: 'Dietary Restriction', cond: 'Dietary_Restrictions = None', action: 'No extra low-sugar or low-sodium filtering applied.' },
+            { id: 'R18', cat: 'Dietary Restriction', cond: 'Dietary_Restrictions = Low_Sugar AND Food Sugars ≤ 10 g', action: 'Retain food (within sugar limit per serving).' },
+            { id: 'R19', cat: 'Dietary Restriction', cond: 'Dietary_Restrictions = Low_Sodium AND Food Sodium ≤ 600 mg', action: 'Retain food (within sodium limit per serving).' },
+            { id: 'R20', cat: 'Allergy Safety', cond: 'User Allergy = Peanut AND Food contains Peanut', action: 'Reject food (mandatory hard filter — never bypassed).' },
+            { id: 'R21', cat: 'Allergy Safety', cond: 'User Allergy = Dairy AND Food contains Dairy', action: 'Reject food (mandatory hard filter — never bypassed).' },
+            { id: 'R22', cat: 'Allergy Safety', cond: 'User Allergy = Gluten AND Food contains Gluten', action: 'Reject food (mandatory hard filter — never bypassed).' },
+            { id: 'R23', cat: 'Allergy Safety', cond: 'User Allergy = None', action: 'No allergy exclusion applied.' },
+            { id: 'R24', cat: 'Allergy Safety', cond: 'Food has multiple allergen tags AND at least one matches user allergy', action: 'Reject food.' },
+            { id: 'R25', cat: 'Cuisine Matching', cond: 'Preferred_Cuisine = Malaysian', action: 'Retain foods tagged as Malaysian cuisine; reject others.' },
+            { id: 'R26', cat: 'Cuisine Matching', cond: 'Preferred_Cuisine = Chinese', action: 'Retain foods tagged as Chinese cuisine; reject others.' },
+            { id: 'R27', cat: 'Cuisine Matching', cond: 'Preferred_Cuisine = Indian', action: 'Retain foods tagged as Indian cuisine; reject others.' },
+            { id: 'R28', cat: 'Cuisine Matching', cond: 'Preferred_Cuisine = Italian', action: 'Retain foods tagged as Italian cuisine; reject others.' },
+            { id: 'R29', cat: 'Cuisine Matching', cond: 'Preferred_Cuisine = Mexican', action: 'Retain foods tagged as Mexican cuisine; reject others.' },
+            { id: 'R30', cat: 'Meal Matching', cond: 'Selected Meal_Type = Food Meal_Type', action: 'Retain food if meal types match; reject otherwise.' },
+            { id: 'R31', cat: 'Calorie Allocation', cond: 'Food Calories > 35% of estimated daily requirement', action: 'Reject food (prevents over-concentration in a single meal).' },
+            { id: 'R32', cat: 'Prioritisation', cond: 'Disease_Type = Obesity AND multiple foods pass all filters', action: 'Rank by higher fibre first, then lower calories.' },
+            { id: 'R33', cat: 'Prioritisation', cond: 'Multiple foods pass all required filters', action: 'Rank by health-priority sort order (disease-specific, then general nutritional balance).' },
+            { id: 'R34', cat: 'Recommendation', cond: 'Food passes allergy, restriction, cuisine, meal-type and calorie screening', action: 'Display as recommended food with full nutrition details and explanation.' },
+            { id: 'R35', cat: 'Recommendation', cond: 'No food passes all required filters', action: 'Display no-suitable-food message and suggest adjusting preferences.' },
+            { id: 'DS', cat: 'Dataset Constraint', cond: 'User Dietary_Tags = Food Dietary_Tags (Vegetarian / Non-Vegetarian)', action: 'Retain food if dietary tags match; reject otherwise.' }
+        ];
+        /* ---------- calculation module ---------- */
+        function bmiCat(b) { return b < 18.5 ? { id: 'R01', l: 'Underweight', t: 'Provide balanced-diet guidance.' } : b < 23 ? { id: 'R02', l: 'Normal', t: 'Maintain healthy eating and physical activity.' } : b < 27.5 ? { id: 'R03', l: 'Pre-obese / Overweight', t: 'Recommend healthy portions and physical activity.' } : b < 32.5 ? { id: 'R04', l: 'Obese Class I', t: 'Prioritise individualised healthy eating and weight management.' } : b < 37.5 ? { id: 'R05', l: 'Obese Class II', t: 'Recommend professional support.' } : { id: 'R06', l: 'Obese Class III', t: 'Recommend professional healthcare and nutrition assessment.' } }
+        function calc(u) { const b = u.weight / Math.pow(u.height / 100, 2), bmr = 10 * u.weight + 6.25 * u.height - 5 * u.age + (u.gender === 'Male' ? 5 : -161), f = CFG.act[u.activity]; return { bmi: b, cat: bmiCat(b), bmr, f, tdee: bmr * f } }
+        const DIS = { Diabetes: ['R07', 'Prioritise appropriate carbohydrate portions, fibre-rich carbohydrate sources and limited added sugar (total carbohydrates, not sugar alone).'], Hypertension: ['R08', 'Prioritise lower-sodium foods; limit salt, salty sauces and high-sodium processed foods.'], Obesity: ['R09', 'Prioritise balanced meals with vegetables, fruit, whole grains and fibre-rich foods; consider portion size and energy.'], None: ['R10', 'Recommend balanced eating with a variety of food groups.'] };
+        const ACT = { Sedentary: 'R12', Moderate: 'R13', Active: 'R14' };
+        function profileRules(u, c) {
+            const r = [{ id: c.cat.id, cat: 'BMI classification', txt: `BMI ${n1(c.bmi)} → ${c.cat.l}. ${c.cat.t}` }, { id: DIS[u.disease][0], cat: 'Health condition', txt: `Disease_Type = ${u.disease}. ${DIS[u.disease][1]}` }, { id: ACT[u.activity], cat: 'Calorie estimation', txt: `Activity = ${u.activity} → factor ${c.f} (provisional, configurable). Estimated ${n1(c.tdee, 0)} kcal/day.` }];
+            if (u.severity === 'Severe') r.push({ id: 'R11', cat: 'Health condition', txt: 'Severity = Severe → consult a qualified healthcare professional or dietitian before personalised dietary changes.' }); return r
+        }
+        /* ---------- inference engine ---------- */
+        const P = 'PASSED', X = 'REJECTED', N = 'NA';
+        function evalFood(f, u, tdee) {
+            const t = [], add = (id, cat, ifc, act, res, then, st) => t.push({ id, cat, ifc, act, res, then, st });
+            const dOK = u.diet === f.diet; add('DS', 'Dataset constraint (Dietary_Tags)', 'User Dietary_Tags = Food Dietary_Tags', `User: ${u.diet}; Food: ${f.diet}`, dOK ? P : X, dOK ? 'Retain food.' : 'Reject food.', 'DS');
+            const cOK = u.cui === f.cui; add({ Malaysian: 'R25', Chinese: 'R26', Indian: 'R27', Italian: 'R28', Mexican: 'R29' }[u.cui], 'Cuisine matching', `Preferred_Cuisine = ${u.cui} AND Food Cuisine = ${u.cui}`, `Food Cuisine = ${f.cui}`, cOK ? P : X, cOK ? 'Retain food.' : 'Reject food (different cuisine).', 'cui');
+            const mOK = u.meal === f.meal; add('R30', 'Meal-type matching', `Selected meal type = Food Meal_Type`, `User: ${u.meal}; Food: ${f.meal}`, mOK ? P : X, mOK ? 'Retain food.' : 'Reject food (different meal type).', 'meal');
+            if (u.alg === 'None') add('R23', 'Food allergies', 'User allergy = None', 'No allergy declared', N, 'No allergy exclusion applied.', 'alg');
+            else {
+                const has = f.tags.includes(u.alg); add({ Peanut: 'R20', Dairy: 'R21', Gluten: 'R22' }[u.alg], 'Food allergies', `User allergy = ${u.alg} AND food contains ${u.alg}`, `Food Allergen_Tags = ${f.all}`, has ? X : P, has ? 'Reject food (mandatory hard filter).' : `Food passes the ${u.alg.toLowerCase()}-allergy screening.`, 'alg');
+                if (f.tags.length > 1) add('R24', 'Food allergies', 'Food has multiple allergen tags AND at least one matches the user allergy', `Tags: ${f.tags.join(', ')}`, has ? X : N, has ? 'Reject food.' : 'No tag matches, rule not triggered.', 'alg')
+            }
+            if (u.res === 'None') add('R17', 'Dietary restrictions', 'Dietary_Restrictions = None', 'No restriction declared', N, 'No extra low-sugar or low-sodium filtering.', 'res');
+            else if (u.res === 'Low_Sugar') { const ok = f.sug <= CFG.sug; add(ok ? 'R18' : 'R15', 'Dietary restrictions', `Low_Sugar AND food Sugars ${ok ? '<=' : '>'} ${CFG.sug} g`, `Food Sugars = ${f.sug} g`, ok ? P : X, ok ? `Retain food (within ${CFG.sug} g per serving).` : 'Exclude food (hard-exclude policy).', 'res') }
+            else { const ok = f.sod <= CFG.sod; add(ok ? 'R19' : 'R16', 'Dietary restrictions', `Low_Sodium AND food Sodium ${ok ? '<=' : '>'} ${CFG.sod} mg`, `Food Sodium = ${f.sod} mg`, ok ? P : X, ok ? `Retain food (within ${CFG.sod} mg per serving).` : 'Exclude food (hard-exclude policy).', 'res') }
+            const lim = CFG.share * tdee; add('R31', 'Calorie allocation', 'Food Calories > 35% of estimated daily requirement', `${f.cal} kcal vs limit ${n1(lim, 0)} kcal (${n1(f.cal / tdee * 100)}% of ${n1(tdee, 0)})`, f.cal > lim ? X : P, f.cal > lim ? 'Exclude food (hard-exclude policy).' : 'Calories within the per-meal allocation.', 'cal'); return t
+        }
+        const SORT = { Obesity: [(a, b) => b.fib - a.fib || a.cal - b.cal, 'R32: higher fibre first, then lower calories'], Diabetes: [(a, b) => b.fib - a.fib || a.sug - b.sug || a.carb - b.carb, 'R33 + R07: higher fibre, then lower sugars, then lower carbohydrates'], Hypertension: [(a, b) => a.sod - b.sod || b.fib - a.fib, 'R33 + R08: lower sodium first, then higher fibre'], None: [(a, b) => b.fib - a.fib || a.sod - b.sod, 'R33 + R10: higher fibre, then lower sodium (balanced profile)'] };
+        function run(u) {
+            const c = calc(u), all = FOODS.map(f => ({ ...f, t: evalFood(f, u, c.tdee) })), stages = [['DS', 'Dietary tag'], ['cui', 'Cuisine'], ['meal', 'Meal type'], ['alg', 'Allergy'], ['res', 'Restriction'], ['cal', 'Calorie cap']];
+            let alive = all, fun = [{ l: 'Food_Master', n: all.length }]; stages.forEach(([s, l]) => { alive = alive.filter(x => !x.t.some(e => e.st === s && e.res === X)); fun.push({ l, n: alive.length }) });
+            const [cmp, why] = SORT[u.disease]; const recs = alive.slice().sort(cmp).map((f, i) => ({ ...f, rank: i + 1, why }));
+            const audit = all.filter(x => x.t.some(e => e.res === X) && x.t.filter(e => e.res === X).every(e => e.st === 'alg'));
+            return { c, all, fun, recs, audit, rules: profileRules(u, c) }
+        }
+        function explainText(f, u, c) {
+            const p = [`matches your ${u.cui} cuisine and ${u.meal.toLowerCase()} meal type`, `satisfies your ${u.diet} dietary tag`, u.alg === 'None' ? 'applies no allergy exclusion because none was declared' : `passes the ${u.alg} allergy screening (Allergen_Tags = ${f.all})`];
+            if (u.res === 'Low_Sugar') p.push(`meets the low-sugar requirement (Sugars ${f.sug} g ≤ ${CFG.sug} g)`); if (u.res === 'Low_Sodium') p.push(`meets the low-sodium requirement (Sodium ${f.sod} mg ≤ ${CFG.sod} mg)`);
+            p.push(`stays within the 35% per-meal calorie allocation (${f.cal} kcal is ${n1(f.cal / c.tdee * 100)}% of your estimated ${n1(c.tdee, 0)} kcal/day)`);
+            return `This meal was recommended because it ${p.slice(0, -1).join(', ')}, and ${p[p.length - 1]}. It is ranked #${f.rank} of ${R.recs.length} by ${f.why}.`
+        }
+        /* ---------- views ---------- */
+        const ICON = { Grain: '🍚', 'Protein/Meat': '🍗', Dairy: '🧀' };
+        function go(v) { location.hash = v }
+        function toggleExpert() { expert = !expert; localStorage.setItem('nw_expert', expert ? '1' : '0'); updExp(); render() }
+        function updExp() { const b = document.getElementById('expBtn'); if (b) b.className = 'toggle' + (expert ? ' on' : '') }
+        function toggleTheme() { const h = document.documentElement, cur = h.getAttribute('data-theme'); const t = cur === 'dark' ? 'light' : (cur === 'light' ? 'dark' : (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'light' : 'dark')); h.setAttribute('data-theme', t); localStorage.setItem('nw_theme', t); const b = document.getElementById('themeBtn'); if (b) b.textContent = t === 'dark' ? '☀️' : '🌙' }
+        function initTheme() { const t = localStorage.getItem('nw_theme'); if (t) { document.documentElement.setAttribute('data-theme', t) }; const b = document.getElementById('themeBtn'); if (b && t === 'dark') b.textContent = '☀️' }
+        function resetForm() { D = {}; E = {}; step = 0; assessment() }
+        function friendlySummary(f) { const p = []; p.push('Matches your <b>' + f.cui + '</b> cuisine'); p.push('suitable for <b>' + f.meal.toLowerCase() + '</b>'); if (U.alg !== 'None') p.push('safe for your <b>' + U.alg + '</b> allergy'); if (U.res === 'Low_Sugar') p.push('low in sugar (<b>' + f.sug + 'g</b>)'); if (U.res === 'Low_Sodium') p.push('low in sodium (<b>' + f.sod + 'mg</b>)'); p.push('<b>' + f.cal + ' kcal</b> per serving'); return p.join(' · ') }
+        function friendlyReject(f, u) { const rej = f.t.filter(e => e.res === X); const reasons = rej.map(e => { if (e.st === 'alg') return 'it contains an allergen you declared (<b>' + u.alg + '</b>)'; if (e.st === 'res') return u.res === 'Low_Sugar' ? 'its sugar content (<b>' + f.sug + 'g</b>) exceeds your low-sugar limit of ' + CFG.sug + 'g' : 'its sodium content (<b>' + f.sod + 'mg</b>) exceeds your low-sodium limit of ' + CFG.sod + 'mg'; if (e.st === 'cal') return 'its calories (<b>' + f.cal + ' kcal</b>) exceed 35% of your daily target'; if (e.st === 'cui') return 'it does not match your preferred cuisine (<b>' + u.cui + '</b>)'; if (e.st === 'meal') return 'it is not a <b>' + u.meal.toLowerCase() + '</b> food'; if (e.st === 'DS') return 'it does not match your dietary preference (<b>' + u.diet + '</b>)'; return e.then }); return 'This food was not recommended because ' + reasons.join('; ') + '.' }
+        function filterCards(q) { const g = document.getElementById('foodGrid'); if (!g) return; q = q.toLowerCase(); g.querySelectorAll('.card').forEach(c => { c.style.display = c.dataset.name.includes(q) ? '' : 'none' }) }
+
+        function flow(v) { const s = [['home', '1 Home'], ['assessment', '2 Assessment'], ['results', '3 Results'], ['explain', '4 Explanation'], ['kb', 'Knowledge Base']]; $('#flow').innerHTML = s.map(([k, l]) => `<button class="${k === v ? 'on' : ''}" onclick="go('${k}')">${l}</button>`).join('') }
+        function render() { let v = (location.hash || '#home').slice(1); if (!['home', 'assessment', 'results', 'explain', 'kb'].includes(v)) v = 'home'; if ((v === 'results' || v === 'explain') && !R) v = 'assessment'; if (v === 'explain' && !sel) v = 'results'; flow(v); ({ home, assessment, results, explain, kb: knowledgebase })[v](); updExp(); window.scrollTo(0, 0) }
+        function home() {
+            app.innerHTML = `<section class="hero"><div><h1>Food recommendations that show their reasoning</h1><p>NutriWise screens a real 500-food dataset against 35 IF-THEN nutrition rules and shows exactly which rule accepted or rejected every food.</p><p><button class="btn" onclick="go('assessment')">Get My Recommendations</button></p></div>
+<div class="panel"><h3>How a result is built</h3><p class="sm mut">Allergy, diet, cuisine and meal checks are hard filters. Ranking only orders foods that passed them.</p>${['Calculate BMI, BMR and daily energy estimate', 'Activate health-condition rules', 'Filter: dietary tag, cuisine, meal type', 'Reject allergens, apply restrictions and calorie cap', 'Rank by your health priorities', 'Explain each food with rule IDs and real values'].map((x, i) => `<div class="sm" style="padding:5px 0">${i + 1}. ${x}</div>`).join('')}</div></section>
+<section class="sec"><h2>What you get</h2><div class="grid">${[['Rule-based, not a black box', '35 predefined rules, each with an ID, condition and action.'], ['Allergy safety first', 'A food matching a declared allergen is never recommended.'], ['Real nutrition data', 'Calories, protein, carbohydrates, fat, fibre, sugars, sodium, cholesterol and water from Food_Master.'], ['Explainable', 'Every recommendation lists passed, failed and not-applicable rules.']].map(([a, b]) => `<div class="panel"><h3>${a}</h3><p class="mut sm" style="margin:0">${b}</p></div>`).join('')}</div></section>`
+        }
+        function assessment() {
+            const s = STEPS[step], last = step === STEPS.length - 1;
+            const fld = s.f.map(([k, l, ty, a, b]) => `<div><label for="${k}">${l}</label>${ty === 'n' ? `<input id="${k}" type="number" inputmode="decimal" min="${a}" max="${b}" value="${D[k] ?? ''}" oninput="D['${k}']=this.value">` : `<select id="${k}" onchange="D['${k}']=this.value"><option value="">Select…</option>${a.map(o => `<option ${D[k] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`}<div class="err">${E[k] || ''}</div></div>`).join('');
+            let calcBox = ''; if (last) { const u = num(D); if (u.age && u.weight && u.height && D.gender && D.activity) { const c = calc(u); calcBox = `<h3 style="margin-top:18px">Calculated automatically (estimates)</h3><div class="stats"><div class="stat"><b>${n1(c.bmi)}</b><span>BMI</span></div><div class="stat"><b>${c.cat.l}</b><span>BMI category</span></div><div class="stat"><b>${n1(c.bmr, 0)} kcal</b><span>BMR</span></div><div class="stat"><b>${n1(c.tdee, 0)} kcal</b><span>Daily energy (factor ${c.f}, provisional)</span></div></div>` } }
+            app.innerHTML = `<section class="sec"><h2>Your assessment</h2><div class="sm mut" style="margin-bottom:10px">Try a sample: ${Object.keys(SAMPLES).map(k => `<button class="btn s sm" onclick="sample('${k}')">${k}</button>`).join(' ')} <button class="btn s sm" onclick="resetForm()">↺ Reset</button></div>
+<div class="panel"><div class="prog">${STEPS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div><h3>Section ${'ABCDE'[step]}: ${s.t}</h3><form onsubmit="return false"><div class="f">${fld}</div></form>${calcBox}
+<div style="display:flex;gap:10px;margin-top:18px;justify-content:space-between"><button class="btn s" ${step ? '' : 'disabled'} onclick="nav(-1)">Back</button><button class="btn" onclick="${last ? 'submit()' : 'nav(1)'}">${last ? 'Generate My Recommendations' : 'Next'}</button></div></div></section>`
+        }
+        const num = d => ({ ...d, age: +d.age, weight: +d.weight, height: +d.height });
+        function check(i) {
+            const s = STEPS[i]; let ok = true; s.f.forEach(([k, l, ty, a, b]) => { let m = ''; const v = D[k]; if (v === undefined || v === '') m = `Please ${ty === 'n' ? 'enter' : 'select'} ${l.toLowerCase()}.`; else if (ty === 'n' && (isNaN(v) || +v < a || +v > b)) m = `${l} must be between ${a} and ${b}.`; E[k] = m; if (m) ok = false });
+            if (i === 1 && ok) { if (D.disease === 'None' && D.severity !== 'None') { E.severity = 'Severity must be None when Disease type is None.'; ok = false } if (D.disease !== 'None' && D.severity === 'None') { E.severity = 'Choose Mild, Moderate or Severe for this condition.'; ok = false } } return ok
+        }
+        function nav(d) { if (d > 0 && !check(step)) return assessment(); step += d; assessment() }
+        function sample(k) { D = { ...SAMPLES[k] }; E = {}; step = STEPS.length - 1; assessment() }
+        function submit() {
+            for (let i = 0; i < STEPS.length; i++)if (!check(i)) { step = i; return assessment() }
+            U = num(D); busy = true; app.innerHTML = '<div class="ctr"><div class="sp"></div><p>Running the inference engine on 500 foods…</p></div>'; setTimeout(() => { R = run(U); sel = null; go('results'); render() }, 700)
+        }
+        function nutrition(f) { return [['Calories', f.cal + ' kcal'], ['Protein', f.pro + ' g'], ['Carbohydrates', f.carb + ' g'], ['Fat', f.fat + ' g'], ['Fiber', f.fib + ' g'], ['Sugars', f.sug + ' g'], ['Sodium', f.sod + ' mg'], ['Cholesterol', f.chol + ' mg'], ['Water intake', f.water ? f.water + ' ml' : 'not specified']] }
+        function card(f, i) {
+            const nu = nutrition(f);
+            const summary = expert ? '' : `<div class="friendly">${friendlySummary(f)}</div>`;
+            return `<div class="card" data-name="${f.name.toLowerCase()}"><div class="tile" title="Illustrative placeholder">${ICON[f.cat] || '🍽️'}</div><div class="cb"><span><span class="badge">Recommended · #${f.rank}</span></span><h3>${f.name}</h3><div><span class="badge">${f.cui}</span><span class="badge">${f.cat}</span><span class="badge">${f.meal}</span><span class="badge">${f.diet}</span></div>
+<div class="nut">${nu.slice(0, 4).map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>
+${summary}
+<div id="d${i}" hidden><div class="nut">${nu.slice(4).map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div><p class="sm"><b>Ingredients:</b> ${f.ing.split('|').join(', ')}<br><b>Allergen tags:</b> ${f.all}</p></div>
+<div class="acts"><button class="btn s sm" onclick="document.getElementById('d${i}').hidden^=1">View Details</button><button class="btn sm" onclick="why('${f.id}')">${expert ? 'Rule Trace' : 'Why This?'}</button></div></div></div>`
+        }
+        function results() {
+            const u = U, c = R.c, sev = u.severity === 'Severe';
+            const statsHtml = [[n1(c.bmi) + ' · ' + c.cat.l, 'BMI'], [u.disease + (u.disease === 'None' ? '' : ' (' + u.severity + ')'), 'Disease type'], [u.res === 'None' ? 'None' : u.res.replace('_', ' '), 'Dietary restriction'], [u.alg, 'Allergy'], [u.cui, 'Preferred cuisine'], [u.meal, 'Meal type'], [n1(c.tdee, 0) + ' kcal', 'Est. daily energy'], [R.recs.length, 'Recommendations']].map(([a, b]) => `<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
+            const sevWarn = sev ? '<div class="warn"><b>⚠️ Important:</b> Your condition severity is marked as Severe. Please consult a qualified healthcare professional or dietitian before making dietary changes.</div>' : '';
+            const profileHtml = expert ? `<h3 style="margin-top:22px">Activated profile rules</h3>${R.rules.map(r => `<div class="rule PASSED"><b>${r.id}</b> <span class="badge">${r.cat}</span> <span class="sm">${r.txt}</span></div>`).join('')}` : '';
+            const funnelHtml = `<h3 style="margin-top:22px">${expert ? 'Filtering funnel' : 'How we narrowed it down'}</h3><div class="panel">${R.fun.map(x => `<div class="bar"><span>${x.l}</span><div><div style="width:${x.n / 5}%"></div></div><b>${x.n}</b></div>`).join('')}</div>`;
+            const searchHtml = R.recs.length > 5 ? '<input class="search" placeholder="Search recommended foods…" oninput="filterCards(this.value)">' : '';
+            const sortHtml = expert ? `<h3 style="margin-top:22px">Recommended foods <span class="sm mut">(ranked: ${SORT[u.disease][1]})</span></h3>` : '<h3 style="margin-top:22px">Recommended foods</h3>';
+            const cardsHtml = R.recs.length ? `${searchHtml}<div class="grid" id="foodGrid">${R.recs.map(card).join('')}</div>` : `<div class="panel"><h3>No suitable food found</h3><p>No food passed every required screening. Try a different meal type or cuisine. Allergy restrictions are never bypassed.</p><button class="btn" onclick="go('assessment')">Change preferences</button></div>`;
+            const auditHtml = expert ? `<details class="panel" style="margin-top:22px"><summary><b>Safety audit: ${R.audit.length} foods rejected only because of your allergy</b></summary><p class="sm mut">These matched your diet, cuisine, meal type, restriction and calorie rules but were blocked by the allergy hard filter.</p>${R.audit.map(f => `<div class="sm" style="padding:4px 0"><span class="badge r">Rejected</span> ${f.name} <span class="mut">(Allergen_Tags: ${f.all})</span> <button class="btn s sm" onclick="why('${f.id}')">Rule trace</button></div>`).join('') || '<p class="sm">None.</p>'}</details>` : '';
+            app.innerHTML = `<section class="sec"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Your recommendations</h2><button class="btn s sm" onclick="window.print()">🖨️ Print</button></div><div class="panel" style="margin-top:14px"><div class="stats">${statsHtml}</div>${sevWarn}<p class="sm mut" style="margin-bottom:0">Values are estimates for a university prototype, not medical advice.</p></div>${profileHtml}${funnelHtml}${sortHtml}${cardsHtml}${auditHtml}</section>`
+        }
+        function why(id) { sel = R.all.find(f => f.id === id); if (R.recs.some(r => r.id === id)) sel = R.recs.find(r => r.id === id); go('explain'); render() }
+        function explain() {
+            const f = sel, u = U, c = R.c, rec = !!f.rank, rej = f.t.filter(e => e.res === X), tr = f.t.slice();
+            if (rec) {
+                if (u.disease === 'Obesity') tr.push({ id: 'R32', cat: 'Prioritisation', ifc: 'Disease_Type = Obesity AND multiple foods pass all filters', act: `Fiber = ${f.fib} g, Calories = ${f.cal} kcal`, res: P, then: 'Prioritise higher-fibre foods with suitable energy content.' });
+                tr.push({ id: 'R33', cat: 'Prioritisation', ifc: 'Multiple foods pass all required filters', act: `Rank #${f.rank} of ${R.recs.length}`, res: P, then: `Ranked by ${f.why}. Lower calories is one consideration only.` }, { id: 'R34', cat: 'Recommendation', ifc: 'Food passes allergy, restriction, cuisine, meal-type and calorie screening', act: 'All hard filters passed', res: P, then: 'Display as recommended food with nutrition and explanation.' })
+            }
+            const L = r => tr.filter(e => e.res === r).map(e => e.id).join(', ') || 'none';
+            const friendlySection = rec ? `<div class="friendly" style="font-size:1rem">${explainText(f, u, c)}</div>` : `<div class="friendly" style="border-left:4px solid var(--red)">${friendlyReject(f, u)}</div>`;
+            const expertSection = expert ? `<h3 style="margin-top:22px">Rule evaluation</h3>${tr.map(e => `<div class="rule ${e.res}"><b>Rule ${e.id}</b> <span class="badge">${e.cat}</span> <span class="st">${e.res === 'NA' ? 'NOT APPLICABLE' : e.res}</span><div class="sm"><b>IF:</b> ${e.ifc}<br><b>Actual:</b> ${e.act}<br><b>THEN:</b> ${e.then}</div></div>`).join('')}<h3 style="margin-top:22px">Rule transparency</h3><div class="panel sm"><b>Activated:</b> ${R.rules.map(r => r.id).join(', ')} (profile) and ${tr.filter(e => e.res !== N).map(e => e.id).join(', ')} (food)<br><b>Passed:</b> ${L(P)}<br><b>Failed:</b> ${L(X)}<br><b>Not applicable:</b> ${L(N)}<br><span class="mut">Dietary_Tags matching (DS) is a dataset compatibility constraint, not a new numbered rule.</span></div>` : '';
+            app.innerHTML = `<section class="sec"><button class="btn s sm" onclick="go('results')">← Back to results</button><h2 style="margin-top:14px">${f.name}</h2>
+<div class="panel"><div class="tile" style="border-radius:12px;margin-bottom:12px">${ICON[f.cat] || '🍽️'}</div><span class="badge ${rec ? '' : 'r'}">${rec ? 'Recommended · #' + f.rank : 'Rejected'}</span><span class="badge">${f.cui}</span><span class="badge">${f.meal}</span><span class="badge">${f.diet}</span>
+<div class="nut" style="margin-top:8px">${nutrition(f).map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div><p class="sm"><b>Ingredients:</b> ${f.ing.split('|').join(', ')}<br><b>Allergen tags:</b> ${f.all}</p></div>
+<h3 style="margin-top:22px">${rec ? 'Why this food was recommended' : 'Why this food was not recommended'}</h3>
+${friendlySection}${expertSection}</section>`
+        }
+        function knowledgebase() {
+            const cats = [...new Set(KB_RULES.map(r => r.cat))];
+            const filt = srch.toLowerCase();
+            const rows = KB_RULES.filter(r => !filt || r.id.toLowerCase().includes(filt) || r.cat.toLowerCase().includes(filt) || r.cond.toLowerCase().includes(filt) || r.action.toLowerCase().includes(filt));
+            app.innerHTML = `<section class="sec"><h2>Knowledge Base</h2>
+<p class="mut sm">NutriWise uses <b>${KB_RULES.length}</b> predefined IF-THEN rules organised into <b>${cats.length}</b> categories. Each rule has a unique ID, a condition (IF) and an action (THEN). ${expert ? '' : '<button class="btn s sm" onclick="toggleExpert();go(\'kb\')">🎓 Show Expert View for full rule traces</button>'}</p>
+<input class="search" placeholder="Search rules by ID, category, condition or action…" value="${srch}" oninput="srch=this.value;knowledgebase()">
+<div class="panel" style="overflow-x:auto;max-height:70vh;overflow-y:auto"><table class="kb-tbl">
+<thead><tr><th style="width:70px">Rule ID</th><th style="width:150px">Category</th><th>IF (Condition)</th><th>THEN (Action)</th></tr></thead>
+<tbody>${rows.map(r => `<tr><td><b>${r.id}</b></td><td><span class="badge">${r.cat}</span></td><td>${r.cond}</td><td>${r.action}</td></tr>`).join('')}</tbody>
+</table></div>
+<p class="sm mut" style="margin-top:12px">${rows.length} of ${KB_RULES.length} rules shown.${expert ? ' Showing Expert View — rule traces appear on individual food explanations.' : ''}</p></section>`
+        }
+        window.addEventListener('hashchange', render); initTheme(); render();
+    </script>
+</body>
+
+</html>
